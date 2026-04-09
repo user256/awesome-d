@@ -1,32 +1,8 @@
-<a href="https://github.com/VoltAgent/voltagent">
-     <img width="1500" height="801" alt="claude-skills" src="https://github.com/user-attachments/assets/d012a0d2-cec3-4630-ba5e-acc339dbe6cf" />
-</a>
-
-
-<br/>
-<br/>
-
-<div align="center">
-    <strong>Curated collection of DESIGN.md files inspired by developer focused websites.</strong>
-    <br />
-    <br />
-
-</div>
-
-<div align="center">
-
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![DESIGN.md Count](https://img.shields.io/badge/DESIGN.md%20count-58-10b981?style=classic)
-[![Last Update](https://img.shields.io/github/last-commit/VoltAgent/awesome-design-md?label=Last%20update&style=classic)](https://github.com/VoltAgent/awesome-design-md)
-[![Discord](https://img.shields.io/discord/1361559153780195478.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://s.voltagent.dev/discord)
-
-</div>
-</div>
-
 # Awesome DESIGN.md
 
-Copy a DESIGN.md into your project, tell your AI agent "build me a page that looks like this" and get pixel-perfect UI that actually matches.
+A Copy of the fantstic Awesome DESIGN.md from <a href="https://github.com/VoltAgent/voltagent">Voltagent</a> with a few of my favourite site/schemes thrown in for good measure / my own personal use. Probably not done half as well, but more tha sufficient for me!
 
+Big thanks Voltagent!
 
 ## What is DESIGN.md?
 

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Trustpilot (Dark)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00a06a;
+    --green-deep: #00552c;
+    --ink: #f9f8f5;
+    --ink-soft: #e9e4e0;
+    --muted: #c6c0bb;
+    --cream: #121511;
+    --panel: #1a1d18;
+    --panel-2: #232620;
+    --border: rgba(233, 228, 224, 0.12);
+    --border-2: rgba(220, 214, 209, 0.18);
+    --coral: #ed8366;
+    --plum: #a15494;
+    --teal: #42b1a5;
+    --olive: #85934d;
+    --gold: #f0bc5f;
+    --shadow-soft: 0 18px 36px rgba(0,0,0,0.26);
+    --shadow-lift: 0 26px 54px rgba(0,0,0,0.38);
+    --font-ui: "Inter", "Trustpilot Sans", Arial, sans-serif;
+    --font-display: "Fraunces", "Trustpilot Display", serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background:
+      radial-gradient(circle at top right, rgba(237, 131, 102, 0.16), transparent 24%),
+      radial-gradient(circle at top left, rgba(66, 177, 165, 0.14), transparent 20%),
+      linear-gradient(180deg, #161815 0%, var(--cream) 100%);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 32px;
+    background: rgba(18, 21, 17, 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-brand {
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .nav-cta,
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-weight: 800;
+  }
+
+  .nav-cta,
+  .btn-primary {
+    background: var(--green);
+    color: #fff;
+  }
+
+  .btn-secondary {
+    background: rgba(255,255,254,0.03);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+
+  .dark-badge {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 200;
+    background: rgba(255,255,254,0.05);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 76px 32px 48px;
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 68px;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    margin-bottom: 16px;
+  }
+
+  .hero p {
+    color: var(--ink-soft);
+    font-size: 20px;
+    max-width: 34rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions,
+  .hero-pills,
+  .button-row,
+  .spacing-row,
+  .radius-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    border-radius: 999px;
+    padding: 10px 14px;
+    background: rgba(255,255,254,0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .search-panel,
+  .swatch,
+  .card,
+  .elevation-card {
+    background: linear-gradient(180deg, rgba(35, 38, 32, 0.92) 0%, rgba(26, 29, 24, 0.98) 100%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .search-panel {
+    border-radius: 32px;
+    padding: 22px;
+  }
+
+  .search-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: rgba(87, 180, 84, 0.14);
+    color: #b5e6ab;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .search-box {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 999px;
+    background: rgba(255,255,254,0.03);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .search-box input {
+    font: inherit;
+    border: 0;
+    background: transparent;
+    padding: 10px 12px;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .theme-grid,
+  .color-grid,
+  .card-grid,
+  .elevation-grid,
+  .form-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .theme-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .theme-chip {
+    border-radius: 20px;
+    padding: 18px;
+    color: var(--ink);
+  }
+
+  .theme-chip strong {
+    display: block;
+    font-size: 20px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .theme-chip span {
+    display: block;
+    font-size: 13px;
+    color: rgba(249, 248, 245, 0.76);
+  }
+
+  .divider {
+    max-width: 1200px;
+    margin: 0 auto;
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 32px;
+  }
+
+  .section-label {
+    color: #71eeae;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 50px;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    margin-bottom: 22px;
+  }
+
+  .section-intro {
+    color: var(--ink-soft);
+    max-width: 42rem;
+    margin-bottom: 28px;
+  }
+
+  .color-grid {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+
+  .swatch {
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .swatch-block { height: 88px; }
+  .swatch-info { padding: 14px; }
+  .swatch-name { font-weight: 800; margin-bottom: 2px; }
+  .swatch-hex,
+  .swatch-role,
+  .type-meta,
+  .button-label,
+  .card-meta,
+  .field-note,
+  .spacing-value,
+  .radius-label,
+  .elevation-desc { color: var(--muted); font-size: 12px; }
+
+  .type-sample {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .type-sample:last-child { border-bottom: none; }
+
+  .button-item,
+  .spacing-item,
+  .radius-item { text-align: center; }
+  .button-label { margin-top: 8px; }
+
+  .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .card {
+    border-radius: 20px;
+    padding: 22px;
+  }
+
+  .card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: rgba(87, 180, 84, 0.14);
+    color: #b5e6ab;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  .card h3 {
+    font-size: 24px;
+    line-height: 1.12;
+    margin-bottom: 10px;
+    letter-spacing: -0.04em;
+  }
+
+  .card p {
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+
+  .stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .star {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    background: var(--green);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .input,
+  .textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: rgba(255,255,254,0.04);
+    border: 1px solid var(--border-2);
+    border-radius: 20px;
+    padding: 14px 16px;
+    outline: none;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .input.is-focus,
+  .input:focus,
+  .textarea:focus {
+    box-shadow: var(--shadow-lift);
+    border-color: rgba(0, 160, 106, 0.42);
+  }
+
+  .input.is-error {
+    border-color: rgba(237, 131, 102, 0.46);
+    box-shadow: 0 0 0 1px rgba(237, 131, 102, 0.18), var(--shadow-soft);
+  }
+
+  .textarea { min-height: 120px; resize: vertical; }
+
+  .spacing-block {
+    width: 34px;
+    margin: 0 auto 8px;
+    background: linear-gradient(180deg, var(--green) 0%, var(--teal) 100%);
+    border-radius: 8px 8px 2px 2px;
+  }
+
+  .radius-box {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 8px;
+    background: linear-gradient(145deg, var(--green) 0%, var(--coral) 100%);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.20);
+  }
+
+  .elevation-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .elevation-card {
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .elevation-label {
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 54px; }
+    .hero h1 { font-size: 54px; }
+    .section-title { font-size: 42px; }
+    .search-box { grid-template-columns: 1fr; border-radius: 24px; }
+    .theme-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">awesome-design-md</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#type">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Write a review</a>
+</nav>
+<div class="dark-badge">Dark Mode</div>
+
+<section class="hero">
+  <div>
+    <h1>Find a company you can trust</h1>
+    <p>Dark Trustpilot keeps the same review-marketplace structure but shifts it into layered charcoal-olive surfaces with bright green trust signals and warm accent panels.</p>
+    <div class="hero-actions" style="margin-bottom:18px;">
+      <a class="btn-primary" href="#">Write a review</a>
+      <a class="btn-secondary" href="#">For businesses</a>
+    </div>
+    <div class="hero-pills">
+      <span class="pill">Customer reviews</span>
+      <span class="pill">Marketplace discovery</span>
+      <span class="pill">Trust by evidence</span>
+    </div>
+  </div>
+
+  <div class="search-panel">
+    <div class="search-label">Discover</div>
+    <div class="search-box">
+      <input type="text" value="Travel Insurance Company" aria-label="Search">
+      <a class="btn-primary" href="#">Search</a>
+    </div>
+    <div class="theme-grid">
+      <div class="theme-chip" style="background:rgba(237,131,102,0.18);">
+        <strong>Coral Panel</strong>
+        <span>Warm thematic accent in dark mode</span>
+      </div>
+      <div class="theme-chip" style="background:rgba(161,84,148,0.18);">
+        <strong>Plum Panel</strong>
+        <span>Editorial personality support</span>
+      </div>
+      <div class="theme-chip" style="background:rgba(66,177,165,0.18);">
+        <strong>Teal Panel</strong>
+        <span>Fresh support section color</span>
+      </div>
+      <div class="theme-chip" style="background:rgba(133,147,77,0.20);">
+        <strong>Olive Panel</strong>
+        <span>Alternate discovery treatment</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Dark Palette</h2>
+  <p class="section-intro">Trustpilot’s dark mode should still feel warm and social, not severe. The green rating system stays central, while ink and cream invert into dark olive panels and light readable copy.</p>
+
+  <div class="color-grid">
+    <div class="swatch"><div class="swatch-block" style="background:#00a06a;"></div><div class="swatch-info"><div class="swatch-name">Trust Green</div><div class="swatch-hex">#00a06a</div><div class="swatch-role">Primary trust and CTA color</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#121511;"></div><div class="swatch-info"><div class="swatch-name">Dark Olive Ink</div><div class="swatch-hex">#121511</div><div class="swatch-role">Base page background</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#1a1d18;"></div><div class="swatch-info"><div class="swatch-name">Panel Surface</div><div class="swatch-hex">#1a1d18</div><div class="swatch-role">Card background</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#f9f8f5;"></div><div class="swatch-info"><div class="swatch-name">Soft Cream Text</div><div class="swatch-hex">#f9f8f5</div><div class="swatch-role">Primary readable text</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#ed8366;"></div><div class="swatch-info"><div class="swatch-name">Coral</div><div class="swatch-hex">#ed8366</div><div class="swatch-role">Warm support accent</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#42b1a5;"></div><div class="swatch-info"><div class="swatch-name">Teal</div><div class="swatch-hex">#42b1a5</div><div class="swatch-role">Fresh support accent</div></div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="type">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Type Hierarchy</h2>
+
+  <div class="type-sample">
+    <div style="font-family:var(--font-display); font-size:68px; line-height:0.95; letter-spacing:-0.05em;">Find a company<br>you can trust</div>
+    <div class="type-meta">Hero Display / 68px / warm editorial headline</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-family:var(--font-display); font-size:50px; line-height:0.96; letter-spacing:-0.04em;">Discover, read, and write reviews</div>
+    <div class="type-meta">Section Heading / 50px / marketplace heading</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:24px; line-height:1.12; letter-spacing:-0.04em; font-weight:800;">Help millions make the right choice</div>
+    <div class="type-meta">Card Title / 24px / review-platform statement</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:18px; line-height:1.5; color:var(--ink-soft);">Dark mode should still feel human and evidence-driven, not like a cold monitoring dashboard.</div>
+    <div class="type-meta">Body Large / 18px / warm support copy</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Action Styles</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary" href="#">Write a review</a><div class="button-label">Primary CTA</div></div>
+    <div class="button-item"><a class="btn-secondary" href="#">Get started</a><div class="button-label">Secondary CTA</div></div>
+    <div class="button-item"><span class="pill" style="background:rgba(240,188,95,0.16); color:#f6d58e; border-color:rgba(240,188,95,0.18);">Best in</span><div class="button-label">Category Pill</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="cards">
+  <div class="section-label">04 / Cards</div>
+  <h2 class="section-title">Review Cards</h2>
+  <p class="section-intro">The card rhythm matters as much in dark mode as in light mode. Ratings, identity, and snippets should stay immediately scannable and inviting.</p>
+
+  <div class="card-grid">
+    <article class="card">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="card-tag">Recent review</div>
+      <h3>Warm, structured review modules</h3>
+      <p>Use layered dark olive surfaces with enough softness that dense information still feels consumer-friendly and readable.</p>
+      <div class="card-meta">Dark card / soft border / layered shadow</div>
+    </article>
+    <article class="card">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="card-tag">Business tile</div>
+      <h3>Trust through visible evidence</h3>
+      <p>Review ecosystems should still feel approachable at high density. Warm text contrast and color support prevent the layout from going flat.</p>
+      <div class="card-meta">Strong structure, low visual hostility</div>
+    </article>
+    <article class="card">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="card-tag">Category discovery</div>
+      <h3>Theme panels still matter</h3>
+      <p>Coral, plum, teal, and olive continue to give sections identity while trust green retains semantic priority.</p>
+      <div class="card-meta">Section personality without sacrificing clarity</div>
+    </article>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Controls</h2>
+  <div class="form-grid">
+    <div class="field">
+      <label for="search-dark">Search</label>
+      <input id="search-dark" class="input" type="text" placeholder="What are you looking for?">
+      <div class="field-note">Default state / rounded dark search surface</div>
+    </div>
+    <div class="field">
+      <label for="business-dark">Business</label>
+      <input id="business-dark" class="input is-focus" type="text" value="Travel Insurance Company">
+      <div class="field-note">Focused state / green-accented ring</div>
+    </div>
+    <div class="field">
+      <label for="report-dark">Report card</label>
+      <input id="report-dark" class="input is-error" type="text" value="Our new Trust Report">
+      <div class="field-note">Warm emphasis state / coral border treatment</div>
+    </div>
+    <div class="field" style="grid-column:1 / -1;">
+      <label for="review-dark">Review excerpt</label>
+      <textarea id="review-dark" class="textarea" placeholder="Share your experience on Trustpilot, where reviews make a difference."></textarea>
+      <div class="field-note">Dark review surfaces should remain rounded and inviting</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <div class="section-label">06 / Layout Tokens</div>
+  <h2 class="section-title">Spacing and Radius</h2>
+  <div class="spacing-row" style="margin-bottom:28px;">
+    <div class="spacing-item"><div class="spacing-block" style="height:8px;"></div><div class="spacing-value">8px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:12px;"></div><div class="spacing-value">12px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:16px;"></div><div class="spacing-value">16px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:20px;"></div><div class="spacing-value">20px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:24px;"></div><div class="spacing-value">24px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:32px;"></div><div class="spacing-value">32px</div></div>
+  </div>
+
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:10px;"></div><div class="radius-label">10px</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:20px;"></div><div class="radius-label">20px</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:32px;"></div><div class="radius-label">32px</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:999px;"></div><div class="radius-label">Pill</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <div class="section-label">07 / Elevation</div>
+  <h2 class="section-title">Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="box-shadow:none;"><div class="elevation-label">Flat</div><div class="elevation-desc">Dark background bands</div></div>
+    <div class="elevation-card" style="box-shadow:var(--shadow-soft);"><div class="elevation-label">Surface</div><div class="elevation-desc">Default review modules</div></div>
+    <div class="elevation-card" style="box-shadow:var(--shadow-lift);"><div class="elevation-label">Lifted</div><div class="elevation-desc">Search and featured content</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Dark design system preview inspired by Trustpilot. Built as a token catalog for `DESIGN.md`.
+</footer>
+
+</body>
+</html>

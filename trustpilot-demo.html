@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trustpilot Stars Demo</title>
+<style>
+  :root {
+    --tp-star-empty: #dcdce6;
+    --tp-star-shape: #ffffff;
+    --page: #f4f4f6;
+    --surface: #ffffff;
+    --text: #121416;
+    --muted: #6f7684;
+    --border: #e9eaed;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(180deg, #fafafb 0%, var(--page) 100%);
+    color: var(--text);
+  }
+
+  .page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 32px;
+  }
+
+  .card {
+    width: min(720px, 100%);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 18px 45px rgba(18, 20, 22, 0.08);
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: 32px;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: end;
+    margin: 28px 0 24px;
+  }
+
+  .field {
+    display: grid;
+    gap: 8px;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  input,
+  select,
+  button {
+    font: inherit;
+  }
+
+  input,
+  select {
+    min-width: 150px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+  }
+
+  button {
+    border: 0;
+    border-radius: 999px;
+    background: #00b67a;
+    color: #fff;
+    padding: 12px 18px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .widget {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    background: #fff;
+  }
+
+  .tp-widget-wrapper {
+    font-size: 0;
+  }
+
+  .tp-widget-trustscore,
+  .tp-widget-stars,
+  .tp-widget-rating,
+  .tp-widget-logo {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .tp-widget-trustscore {
+    margin: 0 16px 4px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .tp-widget-stars {
+    position: relative;
+    width: 110px;
+    height: 20px;
+    margin: 0 12px 4px 0;
+  }
+
+  .tp-widget-stars svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .tp-widget-rating {
+    margin: 2px 8px 4px 0;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .tp-widget-rating strong {
+    font-weight: 700;
+  }
+
+  .tp-widget-logo {
+    margin-bottom: 0;
+    font-size: 14px;
+    color: #191919;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .note {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .error {
+    color: #c20044;
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .card { padding: 24px; }
+    .tp-widget-trustscore,
+    .tp-widget-stars,
+    .tp-widget-rating,
+    .tp-widget-logo {
+      display: block;
+      margin: 0 0 10px;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <h1>Trustpilot Stars Demo</h1>
+      <p>This is a standalone static page using the copied <code>starts.svg</code> and a JavaScript implementation of the original Trustpilot star-color rules from the Crunch source.</p>
+
+      <div class="controls">
+        <div class="field">
+          <label for="rating">Rating</label>
+          <select id="rating">
+            <option value="0">0.0</option>
+            <option value="1">1.0</option>
+            <option value="1.5">1.5</option>
+            <option value="2">2.0</option>
+            <option value="2.5">2.5</option>
+            <option value="3">3.0</option>
+            <option value="3.5">3.5</option>
+            <option value="4">4.0</option>
+            <option value="4.5" selected>4.5</option>
+            <option value="5">5.0</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="reviews">Reviews</label>
+          <input id="reviews" type="text" value="1,530">
+        </div>
+
+        <button id="apply" type="button">Apply</button>
+      </div>
+
+      <div class="widget">
+        <div class="tp-widget-wrapper">
+          <div id="trust-score" class="tp-widget-trustscore">Excellent</div>
+          <div id="tp-widget-stars" class="tp-widget-stars" aria-hidden="true"></div>
+          <div id="tp-widget-rating" class="tp-widget-rating"><strong>1,530</strong> reviews on</div>
+          <div class="tp-widget-logo">Trustpilot</div>
+        </div>
+        <div id="note" class="note">Loading SVG from <code>./starts.svg</code>…</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STAR_FILL_BY_WHOLE = {
+      0: "#dcdce6",
+      1: "#cc1300",
+      2: "#cc5c00",
+      3: "#b29000",
+      4: "#56a700",
+      5: "#007a52"
+    };
+
+    const STAR_FILL_BY_HALF = {
+      1.5: "#cc1300",
+      2.5: "#cc5c00",
+      3.5: "#b29000",
+      4.5: "#00b67a"
+    };
+
+    const TRUST_TEXT_BY_RATING = [
+      { min: 4.5, text: "Excellent" },
+      { min: 3.5, text: "Great" },
+      { min: 2.5, text: "Average" },
+      { min: 1.5, text: "Poor" },
+      { min: 0, text: "Bad" }
+    ];
+
+    function trustLabelForRating(rating) {
+      return TRUST_TEXT_BY_RATING.find((item) => rating >= item.min).text;
+    }
+
+    function applyTrustpilotStarColors(svgRoot, rating) {
+      const stars = Array.from(svgRoot.querySelectorAll(".tp-star"));
+      const whole = Math.floor(rating);
+      const hasHalf = rating % 1 !== 0;
+
+      svgRoot.querySelectorAll(".tp-star__canvas").forEach((node) => {
+        node.setAttribute("fill", "#dcdce6");
+      });
+
+      svgRoot.querySelectorAll(".tp-star__canvas--half").forEach((node) => {
+        node.setAttribute("fill", "#dcdce6");
+      });
+
+      svgRoot.querySelectorAll(".tp-star__shape").forEach((node) => {
+        node.setAttribute("fill", "#FFF");
+      });
+
+      if (whole > 0) {
+        const wholeFill = STAR_FILL_BY_WHOLE[whole] || "#dcdce6";
+        stars.slice(0, whole).forEach((star) => {
+          star.querySelectorAll(".tp-star__canvas, .tp-star__canvas--half").forEach((node) => {
+            node.setAttribute("fill", wholeFill);
+          });
+        });
+      }
+
+      if (hasHalf) {
+        const halfFill = STAR_FILL_BY_HALF[rating] || STAR_FILL_BY_WHOLE[Math.ceil(rating)] || "#dcdce6";
+        const halfStar = stars[whole];
+        if (halfStar) {
+          halfStar.querySelectorAll(".tp-star__canvas--half").forEach((node) => {
+            node.setAttribute("fill", halfFill);
+          });
+        }
+      }
+
+      const title = svgRoot.querySelector("title");
+      if (title) {
+        title.textContent = rating + " out of 5 star rating on Trustpilot";
+      }
+    }
+
+    async function loadStars() {
+      const starsHost = document.getElementById("tp-widget-stars");
+      const note = document.getElementById("note");
+
+      try {
+        const response = await fetch("./starts.svg");
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        const svgMarkup = await response.text();
+        starsHost.innerHTML = svgMarkup;
+        note.textContent = "SVG loaded. Color rules are applied in JavaScript using the original Trustpilot color mapping from the Crunch source.";
+        updateWidget();
+      } catch (error) {
+        note.innerHTML = '<span class="error">Could not load <code>./starts.svg</code>.</span> Keep this HTML file in the same folder as the SVG.';
+        console.error(error);
+      }
+    }
+
+    function updateWidget() {
+      const rating = Number(document.getElementById("rating").value);
+      const reviews = document.getElementById("reviews").value.trim() || "0";
+      const starsSvg = document.querySelector("#tp-widget-stars svg");
+
+      document.getElementById("trust-score").textContent = trustLabelForRating(rating);
+      document.getElementById("tp-widget-rating").innerHTML = "<strong>" + reviews + "</strong> reviews on";
+
+      if (starsSvg) {
+        applyTrustpilotStarColors(starsSvg, rating);
+      }
+    }
+
+    document.getElementById("apply").addEventListener("click", updateWidget);
+    document.getElementById("rating").addEventListener("change", updateWidget);
+    document.getElementById("reviews").addEventListener("input", updateWidget);
+
+    loadStars();
+  </script>
+</body>
+</html>
