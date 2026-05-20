@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Signal Edge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #07070a;
+    --panel: #0f0f14;
+    --white: #ffffff;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --indigo-400: #818cf8;
+    --indigo-500: #6366f1;
+    --indigo-600: #4f46e5;
+    --indigo-700: #4338ca;
+    --green-400: #4ade80;
+    --green-500: #22c55e;
+    --amber-400: #fbbf24;
+    --border: 1px solid rgba(255, 255, 255, 0.10);
+    --border-soft: 1px solid rgba(255, 255, 255, 0.05);
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-hover: rgba(255, 255, 255, 0.10);
+    --glow-indigo: 0 0 40px rgba(99, 102, 241, 0.35);
+    --glow-indigo-soft: 0 0 15px rgba(99, 102, 241, 0.3);
+    --glow-green: 0 0 30px rgba(34, 197, 94, 0.3);
+    --ring: rgba(99, 102, 241, 0.35);
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --max: 1200px;
+    --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  ::selection {
+    background: rgba(99, 102, 241, 0.30);
+    color: #fff;
+  }
+
+  body {
+    background: var(--void);
+    color: var(--white);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--indigo-400); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 32px;
+    background: rgba(7, 7, 10, 0.70);
+    backdrop-filter: blur(16px);
+    border-bottom: var(--border);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #fff;
+  }
+
+  .logo-tile {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, var(--indigo-500), var(--indigo-700));
+    display: grid;
+    place-items: center;
+    box-shadow: var(--glow-indigo-soft);
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .wordmark {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .wordmark .edge {
+    color: var(--indigo-400);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .nav-links a {
+    color: var(--gray-400);
+    text-decoration: none;
+  }
+
+  .nav-links a:hover {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn:active { transform: translateY(1px); }
+
+  .btn-nav {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--indigo-600);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--glow-indigo-soft);
+  }
+
+  .btn-nav:hover {
+    background: var(--indigo-500);
+    text-decoration: none;
+  }
+
+  .btn-green {
+    padding: 16px 32px;
+    font-size: 18px;
+    color: #000;
+    background: var(--green-500);
+    border-radius: var(--radius-xl);
+  }
+
+  .btn-green:hover {
+    background: var(--green-400);
+    transform: scale(1.03);
+    box-shadow: var(--glow-green);
+    text-decoration: none;
+  }
+
+  .btn-glass {
+    padding: 16px 32px;
+    font-size: 18px;
+    color: #fff;
+    background: var(--glass);
+    border: var(--border);
+    border-radius: var(--radius-xl);
+  }
+
+  .btn-glass:hover {
+    background: var(--glass-hover);
+    text-decoration: none;
+  }
+
+  .btn-indigo-xl {
+    padding: 20px 40px;
+    font-size: 20px;
+    color: #fff;
+    background: var(--indigo-500);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--glow-indigo);
+  }
+
+  .btn-indigo-xl:hover {
+    background: var(--indigo-400);
+    transform: scale(1.03);
+    text-decoration: none;
+  }
+
+  .hero-wrap {
+    position: relative;
+    overflow: hidden;
+    border-bottom: var(--border-soft);
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: rgba(79, 70, 229, 0.20);
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+  }
+
+  .hero {
+    position: relative;
+    z-index: 1;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 72px 32px 56px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 158, 11, 0.30);
+    background: rgba(245, 158, 11, 0.10);
+    color: var(--amber-400);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--amber-400);
+    box-shadow: 0 0 8px var(--amber-400);
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    margin-bottom: 18px;
+  }
+
+  .gradient-text {
+    background: linear-gradient(90deg, var(--indigo-400), var(--indigo-600));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero p {
+    color: var(--gray-400);
+    font-size: 18px;
+    max-width: 36rem;
+    margin-bottom: 12px;
+  }
+
+  .hero .disclaimer {
+    font-size: 14px;
+    color: var(--gray-500);
+    max-width: 36rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions,
+  .hero-pills,
+  .button-row,
+  .spacing-row,
+  .radius-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .hero-panel,
+  .swatch,
+  .card,
+  .elevation-card {
+    background: var(--panel);
+    border: var(--border);
+  }
+
+  .hero-panel {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(99, 102, 241, 0.2);
+  }
+
+  .hero-panel-top {
+    padding: 20px 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.15);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    color: var(--indigo-400);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero-side-note {
+    color: var(--gray-500);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .hero-graphic {
+    padding: 20px 22px 22px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .mini-card {
+    border-radius: 10px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mini-card strong {
+    display: block;
+    font-size: 20px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+
+  .mini-card span {
+    display: block;
+    color: var(--gray-500);
+    font-size: 12px;
+  }
+
+  .divider {
+    max-width: var(--max);
+    margin: 0 auto;
+    border: none;
+    border-top: var(--border-soft);
+  }
+
+  .section {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 56px 32px;
+  }
+
+  .section-label {
+    color: var(--indigo-400);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+    font-weight: 800;
+  }
+
+  .section-intro {
+    color: var(--gray-400);
+    max-width: 42rem;
+    margin-bottom: 28px;
+  }
+
+  .color-grid,
+  .card-grid,
+  .elevation-grid,
+  .form-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .color-grid {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+
+  .swatch {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  .swatch-block { height: 90px; }
+  .swatch-info { padding: 14px; }
+  .swatch-name { font-weight: 800; margin-bottom: 2px; }
+  .swatch-hex,
+  .swatch-role,
+  .type-meta,
+  .button-label,
+  .card-meta,
+  .field-note,
+  .spacing-value,
+  .radius-label,
+  .elevation-desc { color: var(--gray-500); font-size: 12px; }
+
+  .type-sample {
+    padding: 20px 0;
+    border-bottom: var(--border-soft);
+  }
+
+  .type-sample:last-child { border-bottom: none; }
+
+  .button-item,
+  .spacing-item,
+  .radius-item { text-align: center; }
+  .button-label { margin-top: 8px; }
+
+  .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .card {
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glow-indigo-soft);
+  }
+
+  .card h3 {
+    font-size: 18px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .card p {
+    color: var(--gray-400);
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+
+  .card-tag {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    background: rgba(99, 102, 241, 0.12);
+    color: var(--indigo-400);
+    margin-bottom: 10px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-400);
+  }
+
+  .input,
+  .textarea,
+  .select {
+    width: 100%;
+    font: inherit;
+    color: #fff;
+    background: var(--panel);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px 14px;
+    outline: none;
+  }
+
+  .input:focus,
+  .textarea:focus,
+  .select:focus {
+    box-shadow: 0 0 0 4px var(--ring);
+    border-color: rgba(99, 102, 241, 0.45);
+  }
+
+  .textarea { min-height: 120px; resize: vertical; }
+
+  .spacing-block {
+    width: 34px;
+    margin: 0 auto 8px;
+    background: linear-gradient(180deg, var(--indigo-500) 0%, var(--green-500) 100%);
+    border-radius: 8px 8px 2px 2px;
+  }
+
+  .radius-box {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 8px;
+    background: linear-gradient(145deg, var(--indigo-500) 0%, var(--indigo-700) 100%);
+    box-shadow: var(--glow-indigo-soft);
+  }
+
+  .elevation-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .elevation-card {
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    text-align: center;
+  }
+
+  .elevation-label {
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .footer {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 32px;
+    border-top: var(--border);
+    color: var(--gray-500);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .dark-band {
+    background: rgba(15, 15, 20, 0.6);
+    margin: 0 calc(50% - 50vw);
+    padding: 28px calc(50vw - 50%);
+    border-top: var(--border-soft);
+    border-bottom: var(--border-soft);
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero { padding-top: 48px; }
+    .hero-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">
+    <div class="logo-tile" aria-hidden="true">⌁</div>
+    <div class="wordmark"><span>Signal</span> <span class="edge">EDGE</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#type">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+  </ul>
+  <a class="btn btn-nav" href="#">Get Started</a>
+</nav>
+
+<div class="hero-wrap">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="live-badge"><span class="live-dot"></span> Now Live · 7-Day Free Trial</div>
+        <h1>Stop scanning.<br><span class="gradient-text">Start trading.</span></h1>
+        <p>You get a complete <strong style="color:#fff;">options trade idea</strong> — entry, targets, stop — delivered to your Discord the moment a setup qualifies.</p>
+        <p class="disclaimer">Educational alerts only. Not financial advice. Options involve substantial risk.</p>
+        <div class="hero-actions" style="margin-bottom: 16px;">
+          <a class="btn btn-green" href="#">Start Free Trial</a>
+          <a class="btn btn-glass" href="#">See a Sample Alert</a>
+        </div>
+        <div class="hero-pills">
+          <span class="live-badge" style="margin:0;text-transform:none;letter-spacing:0;font-size:12px;">500+ tickers scanned</span>
+          <span class="live-badge" style="margin:0;text-transform:none;letter-spacing:0;font-size:12px;border-color:rgba(99,102,241,0.3);background:rgba(99,102,241,0.1);color:var(--indigo-400);">Quality-checked signals</span>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-panel-top">
+          <span class="hero-badge">Discord delivery</span>
+          <span class="hero-side-note">Inter · dark native</span>
+        </div>
+        <div class="hero-graphic">
+          <div class="mini-card">
+            <strong>#07070a</strong>
+            <span>Void page background</span>
+          </div>
+          <div class="mini-card">
+            <strong>#6366f1</strong>
+            <span>Indigo brand core</span>
+          </div>
+          <div class="mini-card">
+            <strong>#22c55e</strong>
+            <span>Trial CTA green</span>
+          </div>
+          <div class="mini-card">
+            <strong>#0f0f14</strong>
+            <span>Panel / media frame</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<hr class="divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+  <p class="section-intro">Tokens extracted from Signal-Edge.html (Tailwind v4 marketing page): near-black shell, indigo brand glow, green conversion, amber live status.</p>
+
+  <div class="color-grid">
+    <div class="swatch"><div class="swatch-block" style="background:#07070a;"></div><div class="swatch-info"><div class="swatch-name">Void Black</div><div class="swatch-hex">#07070a</div><div class="swatch-role">Page & footer background</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#0f0f14;"></div><div class="swatch-info"><div class="swatch-name">Panel Dark</div><div class="swatch-hex">#0f0f14</div><div class="swatch-role">Cards & media frames</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#6366f1;"></div><div class="swatch-info"><div class="swatch-name">Indigo 500</div><div class="swatch-hex">#6366f1</div><div class="swatch-role">Brand, closing CTA</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#4f46e5;"></div><div class="swatch-info"><div class="swatch-name">Indigo 600</div><div class="swatch-hex">#4f46e5</div><div class="swatch-role">Nav CTA, gradient end</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#22c55e;"></div><div class="swatch-info"><div class="swatch-name">Green 500</div><div class="swatch-hex">#22c55e</div><div class="swatch-role">Hero trial button</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#fbbf24;"></div><div class="swatch-info"><div class="swatch-name">Amber 400</div><div class="swatch-hex">#fbbf24</div><div class="swatch-role">Live badge accent</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#9ca3af;"></div><div class="swatch-info"><div class="swatch-name">Gray 400</div><div class="swatch-hex">#9ca3af</div><div class="swatch-role">Body copy on dark</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#ffffff;border:1px solid rgba(255,255,255,0.15);"></div><div class="swatch-info"><div class="swatch-name">White</div><div class="swatch-hex">#ffffff</div><div class="swatch-role">Headlines & emphasis</div></div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="type">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Type Hierarchy</h2>
+
+  <div class="type-sample">
+    <div style="font-size:clamp(40px,6vw,72px);line-height:1.1;letter-spacing:-0.03em;font-weight:800;">Stop scanning.<br><span class="gradient-text">Start trading.</span></div>
+    <div class="type-meta">Hero H1 / text-5xl → lg:text-7xl / extrabold / gradient accent line</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:clamp(28px,4vw,48px);line-height:1.1;letter-spacing:-0.03em;font-weight:700;">Wherever you are in your journey, there's a place for you here.</div>
+    <div class="type-meta">Section H2 / text-3xl → lg:text-5xl / journey table intro</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:clamp(22px,3vw,30px);line-height:1.25;font-weight:700;color:#fff;">You already know the type: one person's opinion dressed up as analysis.</div>
+    <div class="type-meta">Pull quote / text-2xl → lg:text-3xl / manifesto block</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:18px;line-height:1.6;color:var(--gray-400);">Signal Edge is different because it's automated. An algorithm, not an opinion.</div>
+    <div class="type-meta">Body large / text-lg / gray-400 on void</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:14px;line-height:1.5;color:var(--gray-500);">Educational alerts only. Not financial advice or personalized recommendations.</div>
+    <div class="type-meta">Disclaimer / text-sm / gray-500 under hero CTAs</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Action Styles</h2>
+  <div class="button-row" style="margin-bottom:22px;">
+    <div class="button-item"><a class="btn btn-green" href="#">Start Free Trial</a><div class="button-label">Hero primary (green + glow)</div></div>
+    <div class="button-item"><a class="btn btn-glass" href="#">See a Sample Alert</a><div class="button-label">Glass outline secondary</div></div>
+    <div class="button-item"><a class="btn btn-nav" href="#">Get Started</a><div class="button-label">Nav compact indigo</div></div>
+  </div>
+  <div class="dark-band">
+    <div class="button-row" style="max-width:var(--max);margin:0 auto;padding:0 32px;justify-content:center;">
+      <div class="button-item"><a class="btn btn-indigo-xl" href="#">Get Started on Whop</a><div class="button-label">Closing CTA / indigo glow</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="cards">
+  <div class="section-label">04 / Cards</div>
+  <h2 class="section-title">Product Cards</h2>
+  <p class="section-intro">Persona cards and feature framing from the live page: dark panels, indigo tags, proof-oriented copy.</p>
+
+  <div class="card-grid">
+    <article class="card">
+      <div class="card-tag">New to options</div>
+      <h3>Learn from live setups</h3>
+      <p>Real trade ideas to observe before capital is on the line—no hype, no hand-waving.</p>
+      <div class="card-meta">Table row / white semibold label</div>
+    </article>
+    <article class="card">
+      <div class="card-tag">Too busy to scan</div>
+      <h3>Alerts in 30 seconds</h3>
+      <p>Complete Discord alerts: review, trade or skip, done.</p>
+      <div class="card-meta">Automation-first value prop</div>
+    </article>
+    <article class="card">
+      <div class="card-tag">Already trading</div>
+      <h3>Extra data points</h3>
+      <p>Run signals against your own playbook—your strategy stays yours.</p>
+      <div class="card-meta">#0f0f14 panel · white/10 border</div>
+    </article>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Controls</h2>
+  <div class="form-grid">
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" class="input" type="email" placeholder="you@firm.com">
+      <div class="field-note">Dark field / white/10 border</div>
+    </div>
+    <div class="field">
+      <label for="plan">Experience</label>
+      <select id="plan" class="select">
+        <option>New to options</option>
+        <option>Active trader</option>
+        <option>Agency / team</option>
+      </select>
+      <div class="field-note">Matches journey personas</div>
+    </div>
+    <div class="field" style="grid-column:1 / -1;">
+      <label for="message">What do you trade?</label>
+      <textarea id="message" class="textarea" placeholder="Tickers, strategies, Discord handle…"></textarea>
+      <div class="field-note">Indigo focus ring on dark panel</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <div class="section-label">06 / Layout Tokens</div>
+  <h2 class="section-title">Spacing and Radius</h2>
+  <p class="section-intro">Marketing page uses Tailwind spacing: section py-24 / py-32, container px-6, hero pt-40.</p>
+  <div class="spacing-row" style="margin-bottom:28px;">
+    <div class="spacing-item"><div class="spacing-block" style="height:8px;"></div><div class="spacing-value">8px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:12px;"></div><div class="spacing-value">12px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:16px;"></div><div class="spacing-value">16px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:24px;"></div><div class="spacing-value">24px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:32px;"></div><div class="spacing-value">32px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:48px;"></div><div class="spacing-value">48px</div></div>
+  </div>
+
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:8px;"></div><div class="radius-label">8px (lg)</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:12px;"></div><div class="radius-label">12px (xl)</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:999px;"></div><div class="radius-label">Pill</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <div class="section-label">07 / Elevation</div>
+  <h2 class="section-title">Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="box-shadow:none;"><div class="elevation-label">Flat</div><div class="elevation-desc">#07070a page shell</div></div>
+    <div class="elevation-card" style="box-shadow:0 0 50px rgba(99,102,241,0.2);"><div class="elevation-label">Indigo glow</div><div class="elevation-desc">Media frame & logo tile</div></div>
+    <div class="elevation-card" style="box-shadow:var(--glow-green);"><div class="elevation-label">Green glow</div><div class="elevation-desc">Hero trial hover</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Design system preview inspired by Signal Edge (signal-edge.io). Built as a token catalog for DESIGN.md; derived from Tailwind classes in Signal-Edge.html.
+</footer>
+
+</body>
+</html>

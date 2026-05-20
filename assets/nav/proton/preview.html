@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Proton (Light)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --violet: #6d4aff;
+    --violet-deep: #372580;
+    --violet-ink: #1b143f;
+    --night: #08031f;
+    --lavender: #f7f5ff;
+    --lavender-2: #e2dbff;
+    --white: #ffffff;
+    --gray-100: #f6f7f9;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-500: #9ca3af;
+    --mint: #27ddb1;
+    --cyan: #51e9fe;
+    --gold: #ca8a04;
+    --shadow-soft: 0 14px 34px rgba(59, 37, 128, 0.08);
+    --shadow-lift: 0 24px 54px rgba(59, 37, 128, 0.12);
+    --font-ui: "Inter", system-ui, sans-serif;
+    --font-display: "Instrument Serif", Georgia, serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background:
+      radial-gradient(circle at top right, rgba(109, 74, 255, 0.11), transparent 24%),
+      radial-gradient(circle at top left, rgba(81, 233, 254, 0.10), transparent 18%),
+      var(--lavender);
+    color: var(--violet-ink);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 32px;
+    background: rgba(247, 245, 255, 0.78);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(229, 231, 235, 0.8);
+  }
+
+  .nav-brand {
+    color: var(--violet-ink);
+    text-decoration: none;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--violet-deep);
+    font-size: 14px;
+  }
+
+  .nav-cta,
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-weight: 700;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+
+  .nav-cta,
+  .btn-primary {
+    background: var(--violet);
+    color: #fff;
+    box-shadow: 0 14px 26px rgba(109, 74, 255, 0.22);
+  }
+
+  .btn-secondary {
+    color: var(--violet);
+    background: transparent;
+    box-shadow: inset 0 0 0 2px rgba(109, 74, 255, 0.24);
+  }
+
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 32px 52px;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 74px;
+    line-height: 0.93;
+    letter-spacing: -0.05em;
+    margin-bottom: 18px;
+  }
+
+  .hero p {
+    color: var(--violet-deep);
+    font-size: 20px;
+    max-width: 34rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions,
+  .hero-pills,
+  .button-row,
+  .spacing-row,
+  .radius-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    border-radius: 999px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(229, 231, 235, 0.9);
+    color: var(--violet-deep);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .hero-panel,
+  .swatch,
+  .card,
+  .elevation-card {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(229, 231, 235, 0.95);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .hero-panel {
+    border-radius: 28px;
+    overflow: hidden;
+  }
+
+  .hero-panel-top {
+    padding: 22px 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hero-badge,
+  .card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: rgba(226, 219, 255, 0.9);
+    color: var(--violet-deep);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .hero-side-note {
+    color: var(--gray-500);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .hero-graphic {
+    padding: 22px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .mini-card {
+    border-radius: 20px;
+    padding: 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #f7f5ff 100%);
+    border: 1px solid rgba(226, 219, 255, 0.9);
+  }
+
+  .mini-card strong {
+    display: block;
+    font-size: 28px;
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -0.04em;
+  }
+
+  .mini-card span {
+    display: block;
+    color: var(--gray-500);
+    font-size: 13px;
+  }
+
+  .divider {
+    max-width: 1200px;
+    margin: 0 auto;
+    border: none;
+    border-top: 1px solid rgba(229, 231, 235, 0.9);
+  }
+
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 58px 32px;
+  }
+
+  .section-label {
+    color: var(--violet);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 52px;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    margin-bottom: 22px;
+  }
+
+  .section-intro {
+    color: var(--violet-deep);
+    max-width: 42rem;
+    margin-bottom: 28px;
+  }
+
+  .color-grid,
+  .card-grid,
+  .elevation-grid,
+  .form-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .color-grid {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+
+  .swatch {
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .swatch-block { height: 90px; }
+  .swatch-info { padding: 14px; }
+  .swatch-name { font-weight: 800; margin-bottom: 2px; }
+  .swatch-hex,
+  .swatch-role,
+  .type-meta,
+  .button-label,
+  .card-meta,
+  .field-note,
+  .spacing-value,
+  .radius-label,
+  .elevation-desc { color: var(--gray-500); font-size: 12px; }
+
+  .type-sample {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(229, 231, 235, 0.9);
+  }
+
+  .type-sample:last-child { border-bottom: none; }
+
+  .button-item,
+  .spacing-item,
+  .radius-item { text-align: center; }
+  .button-label { margin-top: 8px; }
+
+  .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .card {
+    border-radius: 24px;
+    padding: 22px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .card h3 {
+    font-size: 24px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    letter-spacing: -0.04em;
+  }
+
+  .card p {
+    color: var(--violet-deep);
+    margin-bottom: 14px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--violet-deep);
+  }
+
+  .input,
+  .textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--violet-ink);
+    background: rgba(255,255,255,0.92);
+    border: 1px solid var(--gray-300);
+    border-radius: 16px;
+    padding: 14px 16px;
+    outline: none;
+  }
+
+  .input.is-focus,
+  .input:focus,
+  .textarea:focus {
+    box-shadow: 0 0 0 4px rgba(109, 74, 255, 0.10);
+    border-color: rgba(109, 74, 255, 0.45);
+  }
+
+  .input.is-error {
+    box-shadow: 0 0 0 4px rgba(202, 138, 4, 0.10);
+    border-color: rgba(202, 138, 4, 0.45);
+  }
+
+  .textarea { min-height: 120px; resize: vertical; }
+
+  .spacing-block {
+    width: 34px;
+    margin: 0 auto 8px;
+    background: linear-gradient(180deg, var(--violet) 0%, var(--cyan) 100%);
+    border-radius: 8px 8px 2px 2px;
+  }
+
+  .radius-box {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 8px;
+    background: linear-gradient(145deg, var(--violet) 0%, var(--mint) 100%);
+    box-shadow: 0 14px 32px rgba(109, 74, 255, 0.18);
+  }
+
+  .elevation-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .elevation-card {
+    border-radius: 24px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .elevation-label {
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+    border-top: 1px solid rgba(229, 231, 235, 0.9);
+    color: var(--gray-500);
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 54px; }
+    .hero h1 { font-size: 56px; }
+    .section-title { font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">awesome-design-md</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#type">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Create a free account</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>A better internet starts with privacy and freedom</h1>
+    <p>Proton combines mission-led editorial typography with crisp product UI: a violet brand core, pale lavender atmosphere, and rounded controls built for a privacy-first ecosystem.</p>
+    <div class="hero-actions" style="margin-bottom: 18px;">
+      <a class="btn-primary" href="#">Create a free account</a>
+      <a class="btn-secondary" href="#">Compare plans</a>
+    </div>
+    <div class="hero-pills">
+      <span class="pill">Trusted by 100M+</span>
+      <span class="pill">End-to-end encryption</span>
+      <span class="pill">Swiss privacy</span>
+    </div>
+  </div>
+
+  <div class="hero-panel">
+    <div class="hero-panel-top">
+      <span class="hero-badge">Privacy By Default</span>
+      <span class="hero-side-note">One account, many services</span>
+    </div>
+    <div class="hero-graphic">
+      <div class="mini-card">
+        <strong>#6d4aff</strong>
+        <span>Primary brand violet</span>
+      </div>
+      <div class="mini-card">
+        <strong>Arizona</strong>
+        <span>Mission-led serif display</span>
+      </div>
+      <div class="mini-card">
+        <strong>Inter</strong>
+        <span>UI and product typography</span>
+      </div>
+      <div class="mini-card">
+        <strong>100M+</strong>
+        <span>Trust and scale signal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+  <p class="section-intro">Proton’s palette is anchored in violet and supported by pale lavender, neutral gray, and small technical accent colors. The effect is premium and privacy-focused, not generic SaaS blue.</p>
+
+  <div class="color-grid">
+    <div class="swatch"><div class="swatch-block" style="background:#6d4aff;"></div><div class="swatch-info"><div class="swatch-name">Proton Violet</div><div class="swatch-hex">#6d4aff</div><div class="swatch-role">Primary CTA and brand accent</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#372580;"></div><div class="swatch-info"><div class="swatch-name">Royal Purple</div><div class="swatch-hex">#372580</div><div class="swatch-role">Secondary heading and structural text</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#1b143f;"></div><div class="swatch-info"><div class="swatch-name">Purple Ink</div><div class="swatch-hex">#1b143f</div><div class="swatch-role">Primary readable text</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#f7f5ff;"></div><div class="swatch-info"><div class="swatch-name">Soft Lavender</div><div class="swatch-hex">#f7f5ff</div><div class="swatch-role">Page background</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#e2dbff;"></div><div class="swatch-info"><div class="swatch-name">Lavender Tint</div><div class="swatch-hex">#e2dbff</div><div class="swatch-role">Toned sections and badges</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#ffffff;"></div><div class="swatch-info"><div class="swatch-name">White</div><div class="swatch-hex">#ffffff</div><div class="swatch-role">Cards and panels</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#27ddb1;"></div><div class="swatch-info"><div class="swatch-name">Mint Accent</div><div class="swatch-hex">#27ddb1</div><div class="swatch-role">Freshness and highlight support</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#ca8a04;"></div><div class="swatch-info"><div class="swatch-name">Gold Accent</div><div class="swatch-hex">#ca8a04</div><div class="swatch-role">Recommendation tag or emphasis</div></div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="type">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Type Hierarchy</h2>
+
+  <div class="type-sample">
+    <div style="font-family:var(--font-display); font-size:74px; line-height:0.93; letter-spacing:-0.05em;">Privacy by<br>default</div>
+    <div class="type-meta">Hero Display / 74px / serif mission statement</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-family:var(--font-display); font-size:52px; line-height:0.96; letter-spacing:-0.04em;">Choose an internet where your privacy comes first</div>
+    <div class="type-meta">Section Heading / 52px / editorial brand moment</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:24px; line-height:1.15; letter-spacing:-0.04em; font-weight:800;">Communicate and browse. Privately.</div>
+    <div class="type-meta">Card Title / 24px / product module heading</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:20px; line-height:1.5; color:var(--violet-deep);">Take control of your data with end-to-end encryption.</div>
+    <div class="type-meta">Body Large / 20px / hero support line</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:16px; line-height:1.55; color:var(--violet-deep);">Dense product ecosystems stay readable by using clear Inter hierarchy while reserving serif display for high-level mission and identity.</div>
+    <div class="type-meta">Body / 16px / default interface and paragraph text</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Action Styles</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary" href="#">Create a free account</a><div class="button-label">Primary CTA</div></div>
+    <div class="button-item"><a class="btn-secondary" href="#">Compare plans</a><div class="button-label">Secondary CTA</div></div>
+    <div class="button-item"><span class="pill" style="background:#fff8e6; color:#946200; border-color:rgba(202,138,4,0.18);">Recommended</span><div class="button-label">Recommendation Tag</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="cards">
+  <div class="section-label">04 / Cards</div>
+  <h2 class="section-title">Product Cards</h2>
+  <p class="section-intro">Proton’s ecosystem is the design challenge: many products, one brand. Cards should feel modular and product-clear, but visibly part of the same privacy platform.</p>
+
+  <div class="card-grid">
+    <article class="card">
+      <div class="card-tag">Mail</div>
+      <h3>Communicate privately</h3>
+      <p>Use white surfaces, deep-purple titles, compact product descriptions, and one unmistakable violet action per card.</p>
+      <div class="card-meta">White card / 24px radius / soft shadow</div>
+    </article>
+    <article class="card">
+      <div class="card-tag">Drive</div>
+      <h3>Store and collaborate securely</h3>
+      <p>Lavender-tinted support surfaces can help distinguish groups without fragmenting the design language.</p>
+      <div class="card-meta">Brand cohesion across many products</div>
+    </article>
+    <article class="card">
+      <div class="card-tag">Pass</div>
+      <h3>Defend your digital life</h3>
+      <p>Proton’s tone is strong but civil. The interface should suggest security competence without dark cyber theatrics.</p>
+      <div class="card-meta">Premium privacy, not alarmist security branding</div>
+    </article>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Controls</h2>
+  <div class="form-grid">
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" class="input" type="email" placeholder="name@proton.me">
+      <div class="field-note">Default state / rounded neutral field</div>
+    </div>
+    <div class="field">
+      <label for="switch">Migration</label>
+      <input id="switch" class="input is-focus" type="text" value="Easy Switch">
+      <div class="field-note">Focused state / violet ring</div>
+    </div>
+    <div class="field">
+      <label for="tag">Plan label</label>
+      <input id="tag" class="input is-error" type="text" value="Recommended">
+      <div class="field-note">Accent validation / gold-toned ring example</div>
+    </div>
+    <div class="field" style="grid-column:1 / -1;">
+      <label for="message">Support message</label>
+      <textarea id="message" class="textarea" placeholder="Describe your privacy or migration needs..."></textarea>
+      <div class="field-note">Rounded fields stay calm and premium, not enterprise-harsh</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <div class="section-label">06 / Layout Tokens</div>
+  <h2 class="section-title">Spacing and Radius</h2>
+  <div class="spacing-row" style="margin-bottom:28px;">
+    <div class="spacing-item"><div class="spacing-block" style="height:8px;"></div><div class="spacing-value">8px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:12px;"></div><div class="spacing-value">12px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:16px;"></div><div class="spacing-value">16px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:24px;"></div><div class="spacing-value">24px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:32px;"></div><div class="spacing-value">32px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:48px;"></div><div class="spacing-value">48px</div></div>
+  </div>
+
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:12px;"></div><div class="radius-label">12px</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:16px;"></div><div class="radius-label">16px</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:24px;"></div><div class="radius-label">24px</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:999px;"></div><div class="radius-label">Pill</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <div class="section-label">07 / Elevation</div>
+  <h2 class="section-title">Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="box-shadow:none;"><div class="elevation-label">Flat</div><div class="elevation-desc">Background bands and large sections</div></div>
+    <div class="elevation-card" style="box-shadow:var(--shadow-soft);"><div class="elevation-label">Surface</div><div class="elevation-desc">Default cards and modular content</div></div>
+    <div class="elevation-card" style="box-shadow:var(--shadow-lift);"><div class="elevation-label">Lifted</div><div class="elevation-desc">Featured cards and premium emphasis</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Design system preview inspired by Proton. Built as a token catalog for `DESIGN.md`.
+</footer>
+
+</body>
+</html>

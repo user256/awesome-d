@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Scalable Crawling (SEO Crawler)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Satoshi:wght@400;500;700&family=Clash+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-dark: #001d3d;
+    --midnight: #000814;
+    --deep-ocean: #031427;
+    --accent-yellow: #ffc300;
+    --accent-yellow-light: #ffdb66;
+    --neutral-gray: #e6e6e6;
+    --white: #ffffff;
+    --text-primary: #001d3d;
+    --text-secondary: #031427;
+    --shadow-soft: 0 4px 20px rgba(0, 29, 61, 0.08);
+    --shadow-medium: 0 8px 32px rgba(0, 29, 61, 0.12);
+    --font-display: "Clash Display", sans-serif;
+    --font-body: "Satoshi", sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background:
+      radial-gradient(circle at top right, rgba(255, 195, 0, 0.08), transparent 24%),
+      radial-gradient(circle at top left, rgba(0, 29, 61, 0.06), transparent 18%),
+      var(--white);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 10px;
+    line-height: 1.2rem;
+    min-width: 300px;
+    border-top: 3px solid #ffc300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 32px;
+    background: var(--midnight);
+    width: 100%;
+    border-bottom: 2px solid #ffc300;
+  }
+
+  
+  .nav-brand {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .nav-cta,
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: 600;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+
+  .nav-cta,
+  .btn-primary {
+    background: var(--accent-yellow);
+    color: var(--text-primary);
+    box-shadow: 0 4px 16px rgba(255, 195, 0, 0.24);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-yellow-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    color: var(--text-primary);
+    background: transparent;
+    box-shadow: inset 0 0 0 2px rgba(0, 29, 61, 0.24);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(0, 29, 61, 0.05);
+  }
+
+  .hero {
+    width: 100%;
+    padding: 80px 32px 52px;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 28px;
+    align-items: center;
+    background: var(--primary-dark);
+    color: var(--white);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+    color: var(--white);
+  }
+
+  .hero p {
+    color: var(--white);
+    font-size: 20px;
+    max-width: 34rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions,
+  .hero-pills,
+  .button-row,
+  .spacing-row,
+  .radius-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    border-radius: 999px;
+    padding: 10px 14px;
+    background: rgba(255, 195, 0, 0.1);
+    border: 1px solid rgba(255, 195, 0, 0.3);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .hero-panel,
+  .swatch,
+  .card,
+  .elevation-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(230, 230, 230, 0.95);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .hero-panel {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .hero-panel-top {
+    padding: 22px 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hero-badge,
+  .card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: rgba(255, 195, 0, 0.15);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .hero-side-note {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .hero-graphic {
+    padding: 22px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .mini-card {
+    border-radius: 12px;
+    padding: 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+    border: 1px solid rgba(230, 230, 230, 0.9);
+  }
+
+  .mini-card strong {
+    display: block;
+    font-size: 24px;
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+    color: var(--accent-yellow);
+  }
+
+  .mini-card span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+
+  .divider {
+    max-width: 1200px;
+    margin: 0 auto;
+    border: none;
+    border-top: 1px solid rgba(230, 230, 230, 0.9);
+  }
+
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 58px 32px;
+  }
+
+  .section-label {
+    color: var(--accent-yellow);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 48px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 22px;
+    color: var(--text-primary);
+  }
+
+  .section-intro {
+    color: var(--text-secondary);
+    max-width: 42rem;
+    margin-bottom: 28px;
+  }
+
+  .color-grid,
+  .card-grid,
+  .elevation-grid,
+  .form-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .color-grid {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+
+  .swatch {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .swatch-block { height: 90px; }
+  .swatch-info { 
+    padding: 14px; 
+    background: var(--white);
+  }
+  .swatch-name { font-weight: 700; margin-bottom: 2px; color: var(--text-primary); }
+  .swatch-hex,
+  .swatch-role,
+  .type-meta,
+  .button-label,
+  .card-meta,
+  .field-note,
+  .spacing-value,
+  .radius-label,
+  .elevation-desc { color: var(--text-secondary); font-size: 12px; }
+
+  .type-sample {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(230, 230, 230, 0.9);
+  }
+
+  .type-sample:last-child { border-bottom: none; }
+
+  .button-item,
+  .spacing-item,
+  .radius-item { text-align: center; }
+  .button-label { margin-top: 8px; }
+
+  .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .card {
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+  }
+
+  .card h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .card p {
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .input,
+  .textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--text-primary);
+    background: rgba(255,255,255,0.9);
+    border: 1px solid var(--neutral-gray);
+    border-radius: 8px;
+    padding: 14px 16px;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .input.is-focus,
+  .input:focus,
+  .textarea:focus {
+    box-shadow: 0 0 0 4px rgba(255, 195, 0, 0.15);
+    border-color: var(--accent-yellow);
+  }
+
+  .input.is-error {
+    box-shadow: 0 0 0 4px rgba(255, 195, 0, 0.15);
+    border-color: var(--accent-yellow);
+  }
+
+  .textarea { min-height: 120px; resize: vertical; }
+
+  .spacing-block {
+    width: 34px;
+    margin: 0 auto 8px;
+    background: linear-gradient(180deg, var(--accent-yellow) 0%, var(--primary-dark) 100%);
+    border-radius: 8px 8px 2px 2px;
+  }
+
+  .radius-box {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 8px;
+    background: linear-gradient(145deg, var(--accent-yellow) 0%, var(--primary-dark) 100%);
+    box-shadow: 0 8px 24px rgba(255, 195, 0, 0.18);
+  }
+
+  .elevation-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .elevation-card {
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .elevation-label {
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+  }
+
+  .footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+    border-top: 1px solid rgba(230, 230, 230, 0.9);
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 54px; }
+    .hero h1 { font-size: 48px; }
+    .section-title { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">awesome-design-md</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#type">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Release the Krawlers</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>What if crawling websites went from slow to fast?</h1>
+    <p>Scalable Crawling combines technical expertise with cost-effective solutions: deep ocean blues, bright yellow accents, and professional interfaces built for enterprise SEO crawling.</p>
+    <div class="hero-actions" style="margin-bottom: 18px;">
+      <a class="btn-primary" href="#">Release the Krawlers</a>
+      <a class="btn-secondary" href="#">View Pricing</a>
+    </div>
+    <div class="hero-pills">
+      <span class="pill">£160 PCM</span>
+      <span class="pill">30-day contracts</span>
+      <span class="pill">Millions of URLs</span>
+    </div>
+  </div>
+
+  <div class="hero-panel">
+    <div class="hero-panel-top">
+      <span class="hero-badge">SEO Crawling Service</span>
+      <span class="hero-side-note">Trusted by enterprises</span>
+    </div>
+    <div class="hero-graphic">
+      <div class="mini-card">
+        <strong>#ffc300</strong>
+        <span>Primary yellow accent</span>
+      </div>
+      <div class="mini-card">
+        <strong>Clash Display</strong>
+        <span>Bold display typography</span>
+      </div>
+      <div class="mini-card">
+        <strong>#001d3d</strong>
+        <span>Deep ocean blue</span>
+      </div>
+      <div class="mini-card">
+        <strong>32GB</strong>
+        <span>Server memory</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+  <p class="section-intro">Scalable Crawling's palette is anchored in deep ocean blues and bright yellow accents, creating a professional yet energetic technical brand that stands out in the SEO space.</p>
+
+  <div class="color-grid">
+    <div class="swatch"><div class="swatch-block" style="background:#ffc300;"></div><div class="swatch-info"><div class="swatch-name">Crawler Yellow</div><div class="swatch-hex">#ffc300</div><div class="swatch-role">Primary CTA and brand accent</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#001d3d;"></div><div class="swatch-info"><div class="swatch-name">Deep Ocean</div><div class="swatch-hex">#001d3d</div><div class="swatch-role">Primary text and headings</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#000814;"></div><div class="swatch-info"><div class="swatch-name">Midnight</div><div class="swatch-hex">#000814</div><div class="swatch-role">Darkest elements and contrast</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#031427;"></div><div class="swatch-info"><div class="swatch-name">Ocean Deep</div><div class="swatch-hex">#031427</div><div class="swatch-role">Secondary text and UI elements</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#ffdb66;"></div><div class="swatch-info"><div class="swatch-name">Yellow Light</div><div class="swatch-hex">#ffdb66</div><div class="swatch-role">Hover states and highlights</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#ffffff;"></div><div class="swatch-info"><div class="swatch-name">White</div><div class="swatch-hex">#ffffff</div><div class="swatch-role">Cards and content surfaces</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#e6e6e6;"></div><div class="swatch-info"><div class="swatch-name">Neutral Gray</div><div class="swatch-hex">#e6e6e6</div><div class="swatch-role">Borders and subtle dividers</div></div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="type">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Type Hierarchy</h2>
+
+  <div class="type-sample">
+    <div style="font-family:var(--font-display); font-size:64px; line-height:1.1; letter-spacing:-0.03em; color:var(--text-primary);">What if crawling<br>went from slow to fast?</div>
+    <div class="type-meta">Hero Display / 64px / Clash Display bold statement</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-family:var(--font-display); font-size:48px; line-height:1.1; letter-spacing:-0.03em; color:var(--text-primary);">Release the Krawlers</div>
+    <div class="type-meta">Section Heading / 48px / confident brand messaging</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-family:var(--font-display); font-size:24px; line-height:1.2; font-weight:600; color:var(--text-primary);">Scale to millions of URLs</div>
+    <div class="type-meta">Card Title / 24px / feature highlights</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:20px; line-height:1.6; color:var(--text-secondary);">Our servers crawl millions of URLs daily, cost £160 a month.</div>
+    <div class="type-meta">Body Large / 20px / hero support text</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-family:var(--font-body); font-size:16px; line-height:1.6; color:var(--text-secondary);">Scalable Crawling provides enterprise-grade SEO crawling services with flexible pricing and 30-day contracts.</div>
+    <div class="type-meta">Body / 16px / Satoshi for readable interface text</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Action Styles</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary" href="#">Release the Krawlers</a><div class="button-label">Primary CTA</div></div>
+    <div class="button-item"><a class="btn-secondary" href="#">View Pricing</a><div class="button-label">Secondary CTA</div></div>
+    <div class="button-item"><span class="pill">£160 PCM</span><div class="button-label">Pricing Badge</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="cards">
+  <div class="section-label">04 / Cards</div>
+  <h2 class="section-title">Service Cards</h2>
+  <p class="section-intro">Scalable Crawling's cards showcase different service tiers and features with clean layouts, subtle shadows, and clear technical specifications for enterprise clients.</p>
+
+  <div class="card-grid">
+    <article class="card">
+      <div class="card-tag">Standard</div>
+      <h3>Dedicated Crawling Server</h3>
+      <p>32GB memory, 6 cores, 200GB storage with 1TB cloud storage for enterprise-scale crawling operations.</p>
+      <div class="card-meta">White card / 16px radius / soft shadow</div>
+    </article>
+    <article class="card">
+      <div class="card-tag">Multi-Site</div>
+      <h3>Multiple Domain Coverage</h3>
+      <p>Scale across multiple websites with enhanced resources and dedicated support for large-scale operations.</p>
+      <div class="card-meta">Professional technical interface design</div>
+    </article>
+    <article class="card">
+      <div class="card-tag">Managed</div>
+      <h3>Do It For Me Service</h3>
+      <p>Let our team handle your crawling requirements with expert setup and ongoing management.</p>
+      <div class="card-meta">Trust and reliability signals</div>
+    </article>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Controls</h2>
+  <div class="form-grid">
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" class="input" type="text" placeholder="Your name">
+      <div class="field-note">Default state / rounded neutral field</div>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" class="input is-focus" type="email" value="contact@company.com">
+      <div class="field-note">Focused state / yellow ring</div>
+    </div>
+    <div class="field">
+      <label for="pages">Number of pages</label>
+      <input id="pages" class="input is-error" type="text" value="Invalid selection">
+      <div class="field-note">Error state / yellow accent ring</div>
+    </div>
+    <div class="field" style="grid-column:1 / -1;">
+      <label for="message">Project requirements</label>
+      <textarea id="message" class="textarea" placeholder="Describe your crawling requirements..."></textarea>
+      <div class="field-note">Clean rounded fields for professional technical interface</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <div class="section-label">06 / Layout Tokens</div>
+  <h2 class="section-title">Spacing and Radius</h2>
+  <div class="spacing-row" style="margin-bottom:28px;">
+    <div class="spacing-item"><div class="spacing-block" style="height:8px;"></div><div class="spacing-value">8px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:12px;"></div><div class="spacing-value">12px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:16px;"></div><div class="spacing-value">16px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:24px;"></div><div class="spacing-value">24px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:32px;"></div><div class="spacing-value">32px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:48px;"></div><div class="spacing-value">48px</div></div>
+  </div>
+
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:4px;"></div><div class="radius-label">4px</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:8px;"></div><div class="radius-label">8px</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:12px;"></div><div class="radius-label">12px</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:16px;"></div><div class="radius-label">16px</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <div class="section-label">07 / Elevation</div>
+  <h2 class="section-title">Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="box-shadow:none;"><div class="elevation-label">Flat</div><div class="elevation-desc">Background bands and large sections</div></div>
+    <div class="elevation-card" style="box-shadow:var(--shadow-soft);"><div class="elevation-label">Surface</div><div class="elevation-desc">Default cards and modular content</div></div>
+    <div class="elevation-card" style="box-shadow:var(--shadow-medium);"><div class="elevation-label">Lifted</div><div class="elevation-desc">Featured cards and premium emphasis</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Design system preview inspired by Scalable Crawling. Built as a token catalog for `DESIGN.md`.
+</footer>
+
+</body>
+</html>

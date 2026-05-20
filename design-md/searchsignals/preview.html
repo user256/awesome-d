@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: SearchSignals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --radius: 16px;
+    --max: 1180px;
+    --shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+    --shadow-lift: 0 18px 48px rgba(14, 107, 100, 0.12);
+    --border: 1px solid rgba(14, 107, 100, 0.10);
+    --bg: #f8fcfb;
+    --text: #0d2927;
+    --muted: #4a6b69;
+    --muted2: #6a8a88;
+    --panel: #ffffff;
+    --panel2: #f4faf9;
+    --brand: #0e6b64;
+    --accent: #1bb7a6;
+    --accent-bright: #6fffd2;
+    --ring: rgba(27, 183, 166, 0.18);
+    --heroGlow: rgba(27, 183, 166, 0.08);
+    --btnText: #063330;
+    --link: #0e6b64;
+    --headerBg: #003d3f;
+    --band: rgba(0, 61, 63, 0.75);
+    --font-ui: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background:
+      radial-gradient(1000px 600px at 50% -20%, var(--heroGlow), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 32px;
+    background: var(--headerBg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-brand span {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 18px;
+    list-style: none;
+    align-items: center;
+    font-weight: 700;
+  }
+
+  .nav-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .nav-links a:hover {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 20px;
+    border-radius: 999px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    font-family: inherit;
+    font-size: 14px;
+  }
+
+  .btn:active { transform: translateY(1px); }
+
+  .btn-primary {
+    color: var(--btnText);
+    background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+    box-shadow: 0 10px 30px var(--ring);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 12px 36px rgba(27, 183, 166, 0.28);
+  }
+
+  .btn-outline-dark {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #fff;
+  }
+
+  .btn-outline-dark:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    text-decoration: none;
+  }
+
+  .btn-outline-light {
+    background: transparent;
+    border: var(--border);
+    color: var(--brand);
+  }
+
+  .btn-outline-light:hover {
+    border-color: rgba(14, 107, 100, 0.28);
+    text-decoration: none;
+  }
+
+  .hero-band {
+    background: var(--band);
+    margin: 0 calc(50% - 50vw);
+    padding: 0 calc(50vw - 50%);
+  }
+
+  .hero {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 72px 32px 56px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 18px;
+    font-weight: 900;
+  }
+
+  .hero p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 18px;
+    max-width: 42rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions,
+  .hero-pills,
+  .button-row,
+  .spacing-row,
+  .radius-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .trusttext {
+    margin-top: 22px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.72);
+    max-width: 46rem;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    border: var(--border);
+    background: var(--panel2);
+    color: var(--muted);
+  }
+
+  .pill-on-dark {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .hero-panel,
+  .swatch,
+  .card,
+  .elevation-card {
+    background: var(--panel);
+    border: 1px solid rgba(14, 107, 100, 0.08);
+    box-shadow: var(--shadow);
+  }
+
+  .hero-panel {
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .hero-panel-top {
+    padding: 20px 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero-side-note {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .hero-graphic {
+    padding: 20px 22px 22px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .mini-card {
+    border-radius: 14px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .mini-card strong {
+    display: block;
+    font-size: 22px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+
+  .mini-card span {
+    display: block;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+  }
+
+  .divider {
+    max-width: 1200px;
+    margin: 0 auto;
+    border: none;
+    border-top: var(--border);
+  }
+
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 32px;
+  }
+
+  .section-label {
+    color: var(--brand);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+    font-weight: 800;
+  }
+
+  .section-intro {
+    color: var(--muted);
+    max-width: 42rem;
+    margin-bottom: 28px;
+  }
+
+  .color-grid,
+  .card-grid,
+  .elevation-grid,
+  .form-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .color-grid {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+
+  .swatch {
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .swatch-block { height: 90px; }
+  .swatch-info { padding: 14px; }
+  .swatch-name { font-weight: 800; margin-bottom: 2px; }
+  .swatch-hex,
+  .swatch-role,
+  .type-meta,
+  .button-label,
+  .card-meta,
+  .field-note,
+  .spacing-value,
+  .radius-label,
+  .elevation-desc { color: var(--muted2); font-size: 12px; }
+
+  .type-sample {
+    padding: 20px 0;
+    border-bottom: var(--border);
+  }
+
+  .type-sample:last-child { border-bottom: none; }
+
+  .button-item,
+  .spacing-item,
+  .radius-item { text-align: center; }
+  .button-label { margin-top: 8px; }
+
+  .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .card {
+    border-radius: var(--radius);
+    padding: 26px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.02), transparent), var(--panel);
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .card h3 {
+    font-size: 20px;
+    line-height: 1.08;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+
+  .card p,
+  .card li {
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .card-tag {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    border: var(--border);
+    background: var(--panel2);
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .input,
+  .textarea,
+  .select {
+    width: 100%;
+    font: inherit;
+    color: var(--text);
+    background: var(--panel);
+    border: var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    outline: none;
+  }
+
+  .input:focus,
+  .textarea:focus,
+  .select:focus {
+    box-shadow: 0 0 0 4px var(--ring);
+    border-color: rgba(14, 107, 100, 0.22);
+  }
+
+  .input.is-error {
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+    border-color: rgba(220, 38, 38, 0.35);
+  }
+
+  .textarea { min-height: 120px; resize: vertical; }
+
+  .spacing-block {
+    width: 34px;
+    margin: 0 auto 8px;
+    background: linear-gradient(180deg, var(--brand) 0%, var(--accent) 100%);
+    border-radius: 8px 8px 2px 2px;
+  }
+
+  .radius-box {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 8px;
+    background: linear-gradient(145deg, var(--brand) 0%, var(--accent-bright) 100%);
+    box-shadow: 0 14px 32px var(--ring);
+  }
+
+  .elevation-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .elevation-card {
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+  }
+
+  .elevation-label {
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+    border-top: var(--border);
+    color: var(--muted2);
+    font-size: 13px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero { padding-top: 48px; }
+    .hero-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">Search<b>Signals</b><span>white-label link building</span></a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#type">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+  </ul>
+  <a class="btn btn-outline-dark" href="#">Get started</a>
+</nav>
+
+<div class="hero-band">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Link building for agencies that can’t miss</h1>
+        <p>SearchSignals pairs a deep-teal marketing shell with mint-washed surfaces: white-label digital PR and editorial guest posts for iGaming, sportsbook, crypto, and other high-stakes niches.</p>
+        <div class="hero-actions" style="margin-bottom: 14px;">
+          <a class="btn btn-primary" href="#">Get started</a>
+          <a class="btn btn-outline-dark" href="#">See how it works</a>
+        </div>
+        <div class="hero-pills">
+          <span class="pill pill-on-dark">4.9 / 5 rating</span>
+          <span class="pill pill-on-dark">2,500+ SEO teams</span>
+          <span class="pill pill-on-dark">No PBNs</span>
+        </div>
+        <p class="trusttext">Agency-safe delivery, Trust Flow–first vetting, and reporting that is ready to white-label—mirroring the saved marketing page structure in SearchSignals.html.</p>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-panel-top">
+          <span class="hero-badge">White-label</span>
+          <span class="hero-side-note">Inter · 16px radius</span>
+        </div>
+        <div class="hero-graphic">
+          <div class="mini-card">
+            <strong>#0e6b64</strong>
+            <span>Brand teal & links</span>
+          </div>
+          <div class="mini-card">
+            <strong>#003d3f</strong>
+            <span>Header & band anchor</span>
+          </div>
+          <div class="mini-card">
+            <strong>#1bb7a6</strong>
+            <span>Accent / CTA gradient</span>
+          </div>
+          <div class="mini-card">
+            <strong>TF + traffic</strong>
+            <span>Quality signals over DA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<hr class="divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+  <p class="section-intro">Tokens are taken from the SingleFile capture SearchSignals.html: mint atmosphere, forest teal structure, and white panels for conversion blocks.</p>
+
+  <div class="color-grid">
+    <div class="swatch"><div class="swatch-block" style="background:#0e6b64;"></div><div class="swatch-info"><div class="swatch-name">Brand Teal</div><div class="swatch-hex">#0e6b64</div><div class="swatch-role">Links, theme, brand on light</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#003d3f;"></div><div class="swatch-info"><div class="swatch-name">Header Deep Teal</div><div class="swatch-hex">#003d3f</div><div class="swatch-role">Sticky nav and dark bands</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#1bb7a6;"></div><div class="swatch-info"><div class="swatch-name">Accent Mint</div><div class="swatch-hex">#1bb7a6</div><div class="swatch-role">CTA gradient start, checks</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#6fffd2;"></div><div class="swatch-info"><div class="swatch-name">Mint Highlight</div><div class="swatch-hex">#6fffd2</div><div class="swatch-role">CTA gradient end</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#f8fcfb;"></div><div class="swatch-info"><div class="swatch-name">Page Wash</div><div class="swatch-hex">#f8fcfb</div><div class="swatch-role">Default page background</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#f4faf9;"></div><div class="swatch-info"><div class="swatch-name">Panel Mint</div><div class="swatch-hex">#f4faf9</div><div class="swatch-role">Secondary panel fill</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#ffffff;border:1px solid #e5ebe9;"></div><div class="swatch-info"><div class="swatch-name">White</div><div class="swatch-hex">#ffffff</div><div class="swatch-role">Cards and form surfaces</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#0d2927;"></div><div class="swatch-info"><div class="swatch-name">Primary Text</div><div class="swatch-hex">#0d2927</div><div class="swatch-role">Headings on light UI</div></div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="type">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Type Hierarchy</h2>
+
+  <div class="type-sample">
+    <div style="font-size:clamp(36px,6vw,64px);line-height:1.08;letter-spacing:-0.02em;font-weight:900;">Link building for agencies that can’t miss</div>
+    <div class="type-meta">Hero H1 / clamp(36px, 6vw, 64px) / Inter heavy / white on dark band in production</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-0.02em;font-weight:800;">Built for high-stakes niches</div>
+    <div class="type-meta">Section H2 / clamp(28px, 4vw, 40px) / section titles</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:20px;line-height:1.08;letter-spacing:-0.02em;font-weight:800;">Digital PR link building</div>
+    <div class="type-meta">Card H3 / 20px / module titles</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:18px;line-height:1.55;color:var(--muted);">We build high-authority backlinks through digital PR and editorial guest posting—fully white-label and agency-safe.</div>
+    <div class="type-meta">Body large / 18px / hero support (muted green-gray on light)</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:16px;line-height:1.6;color:var(--muted);">Dense sections use Inter alone: clear hierarchy from weight and size, with paragraph color defaulting to muted for long-form trust and process copy.</div>
+    <div class="type-meta">Body / 16px / lists and paragraphs per SearchSignals.html</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:14px;font-weight:500;color:var(--muted);">⭐ 4.9 / 5 rating · 2,500+ SEO teams served · No marketplaces or PBNs</div>
+    <div class="type-meta">Trust line / 14px / proof strip</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Action Styles</h2>
+  <div class="button-row" style="margin-bottom:22px;">
+    <div class="button-item"><a class="btn btn-primary" href="#">Get started</a><div class="button-label">Primary CTA (gradient)</div></div>
+    <div class="button-item"><a class="btn btn-outline-light" href="#">See metrics</a><div class="button-label">Outline on light</div></div>
+  </div>
+  <div class="hero-band" style="padding: 28px calc(50vw - 50%); margin-bottom: 0;">
+    <div class="button-row" style="max-width:1200px;margin:0 auto;padding:0 32px;">
+      <div class="button-item"><a class="btn btn-primary" href="#">Send message</a><div class="button-label" style="color:rgba(255,255,255,0.7);">Primary on dark</div></div>
+      <div class="button-item"><a class="btn btn-outline-dark" href="#">View services</a><div class="button-label" style="color:rgba(255,255,255,0.7);">Glass outline</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="cards">
+  <div class="section-label">04 / Cards</div>
+  <h2 class="section-title">Product Cards</h2>
+  <p class="section-intro">Cards mirror the live site: white surfaces on mint wash, teal-tinted borders, optional pill labels for Digital PR vs editorial tiers.</p>
+
+  <div class="card-grid">
+    <article class="card">
+      <div class="card-tag">Digital PR</div>
+      <h3>News-led authority</h3>
+      <p>Angles pitched to journalists; manual outreach; links that support brand and rankings.</p>
+      <div class="card-meta">16px radius · soft shadow</div>
+    </article>
+    <article class="card">
+      <div class="card-tag">Editorial</div>
+      <h3>Guest posts done properly</h3>
+      <p>Vetted domains, in-content placements, anchors aligned to topical authority—no contributor farms.</p>
+      <div class="card-meta">Gradient pill tiers in pricing row</div>
+    </article>
+    <article class="card">
+      <div class="card-tag">White-label</div>
+      <h3>Delivery that feels in-house</h3>
+      <p>Slack or email workflows, monthly targets, and reports with URLs, TF, traffic, and anchors.</p>
+      <div class="card-meta">CTA card can sit on dark contact band</div>
+    </article>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Controls</h2>
+  <div class="form-grid">
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" class="input" type="email" placeholder="jane@agency.com">
+      <div class="field-note">Default / teal-tinted border</div>
+    </div>
+    <div class="field">
+      <label for="niche">Niche</label>
+      <select id="niche" class="select">
+        <option>Casino / iGaming</option>
+        <option>Sports betting</option>
+        <option>Crypto / Web3</option>
+      </select>
+      <div class="field-note">Native select styling aligned to inputs</div>
+    </div>
+    <div class="field">
+      <label for="vol">Volume</label>
+      <input id="vol" class="input" type="text" value="10–20 links / mo" readonly style="cursor:default;">
+      <div class="field-note">Read-only example</div>
+    </div>
+    <div class="field">
+      <label for="bad">Flag</label>
+      <input id="bad" class="input is-error" type="text" value="Needs review">
+      <div class="field-note">Error ring example (not from original tokens)</div>
+    </div>
+    <div class="field" style="grid-column:1 / -1;">
+      <label for="message">Brief</label>
+      <textarea id="message" class="textarea" placeholder="Top pages, markets, anchor constraints…"></textarea>
+      <div class="field-note">Rounded fields, mint focus ring from --ring</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <div class="section-label">06 / Layout Tokens</div>
+  <h2 class="section-title">Spacing and Radius</h2>
+  <p class="section-intro">Reference page uses ~84px section padding and an ~1180px wrap; preview compresses slightly for the catalog layout.</p>
+  <div class="spacing-row" style="margin-bottom:28px;">
+    <div class="spacing-item"><div class="spacing-block" style="height:8px;"></div><div class="spacing-value">8px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:12px;"></div><div class="spacing-value">12px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:16px;"></div><div class="spacing-value">16px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:18px;"></div><div class="spacing-value">18px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:24px;"></div><div class="spacing-value">24px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:32px;"></div><div class="spacing-value">32px</div></div>
+  </div>
+
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:12px;"></div><div class="radius-label">12px (inputs)</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:16px;"></div><div class="radius-label">16px (--radius)</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:999px;"></div><div class="radius-label">Pill</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <div class="section-label">07 / Elevation</div>
+  <h2 class="section-title">Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="box-shadow:none;border:var(--border);"><div class="elevation-label">Flat</div><div class="elevation-desc">Mint wash sections and dark-band glass cards</div></div>
+    <div class="elevation-card" style="box-shadow:var(--shadow);"><div class="elevation-label">Surface</div><div class="elevation-desc">Default cards on light background</div></div>
+    <div class="elevation-card" style="box-shadow:var(--shadow-lift);"><div class="elevation-label">Lifted</div><div class="elevation-desc">Hover and emphasis (teal-tinted shadow)</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Design system preview inspired by SearchSignals (searchsignals.agency). Built as a token catalog for DESIGN.md; derived from CSS variables in SearchSignals.html.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Rewardful (Dark Mode)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-blue: #4da9ff;
+    --primary-dark: #6bb6ff;
+    --accent-green: #2dd4a0;
+    --accent-teal: #5eead4;
+    --accent-coral: #fb7c3c;
+    --accent-purple: #8b5cf6;
+    --neutral-dark: #f8fafc;
+    --neutral-medium: #cbd5e1;
+    --neutral-light: #64748b;
+    --neutral-lighter: #1e293b;
+    --neutral-bg: #0f172a;
+    --neutral-surface: #1e293b;
+    --neutral-card: #334155;
+    --white: #ffffff;
+    --success: #22c55e;
+    --warning: #fbbf24;
+    --danger: #ef4444;
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-medium: 0 8px 32px rgba(0, 0, 0, 0.6);
+    --shadow-glow: 0 0 24px rgba(77, 169, 255, 0.15);
+    --font-primary: "Rubik", sans-serif;
+    --font-secondary: "Roboto", sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background:
+      radial-gradient(circle at top right, rgba(77, 169, 255, 0.08), transparent 24%),
+      radial-gradient(circle at top left, rgba(45, 212, 160, 0.06), transparent 18%),
+      var(--neutral-bg);
+    color: var(--neutral-dark);
+    font-family: var(--font-primary);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 32px;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .nav-brand {
+    color: var(--neutral-dark);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--neutral-light);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.18s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--primary-blue);
+  }
+
+  .nav-cta,
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: 600;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+
+  .nav-cta,
+  .btn-primary {
+    background: var(--primary-blue);
+    color: var(--neutral-bg);
+    box-shadow: 0 4px 16px rgba(77, 169, 255, 0.24);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(77, 169, 255, 0.32);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    color: var(--primary-blue);
+    background: transparent;
+    box-shadow: inset 0 0 0 2px rgba(77, 169, 255, 0.24);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(77, 169, 255, 0.1);
+  }
+
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 32px 52px;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-family: var(--font-primary);
+    font-size: 64px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+    color: var(--neutral-dark);
+  }
+
+  .hero p {
+    color: var(--neutral-medium);
+    font-size: 20px;
+    max-width: 34rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions,
+  .hero-pills,
+  .button-row,
+  .spacing-row,
+  .radius-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    border-radius: 999px;
+    padding: 10px 14px;
+    background: rgba(51, 65, 85, 0.8);
+    border: 1px solid rgba(30, 41, 59, 0.9);
+    color: var(--neutral-medium);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .hero-panel,
+  .swatch,
+  .card,
+  .elevation-card {
+    background: var(--neutral-surface);
+    border: 1px solid rgba(30, 41, 59, 0.95);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .hero-panel {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .hero-panel-top {
+    padding: 22px 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hero-badge,
+  .card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: rgba(77, 169, 255, 0.15);
+    color: var(--primary-blue);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .hero-side-note {
+    color: var(--neutral-light);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .hero-graphic {
+    padding: 22px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .mini-card {
+    border-radius: 12px;
+    padding: 18px;
+    background: linear-gradient(180deg, var(--neutral-card) 0%, var(--neutral-surface) 100%);
+    border: 1px solid rgba(30, 41, 59, 0.9);
+  }
+
+  .mini-card strong {
+    display: block;
+    font-size: 24px;
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+    color: var(--primary-blue);
+  }
+
+  .mini-card span {
+    display: block;
+    color: var(--neutral-light);
+    font-size: 13px;
+  }
+
+  .divider {
+    max-width: 1200px;
+    margin: 0 auto;
+    border: none;
+    border-top: 1px solid rgba(30, 41, 59, 0.9);
+  }
+
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 58px 32px;
+  }
+
+  .section-label {
+    color: var(--primary-blue);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: var(--font-primary);
+    font-size: 48px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 22px;
+    color: var(--neutral-dark);
+  }
+
+  .section-intro {
+    color: var(--neutral-medium);
+    max-width: 42rem;
+    margin-bottom: 28px;
+  }
+
+  .color-grid,
+  .card-grid,
+  .elevation-grid,
+  .form-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .color-grid {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+
+  .swatch {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .swatch-block { height: 90px; }
+  .swatch-info { 
+    padding: 14px; 
+    background: var(--neutral-surface);
+  }
+  .swatch-name { font-weight: 700; margin-bottom: 2px; color: var(--neutral-dark); }
+  .swatch-hex,
+  .swatch-role,
+  .type-meta,
+  .button-label,
+  .card-meta,
+  .field-note,
+  .spacing-value,
+  .radius-label,
+  .elevation-desc { color: var(--neutral-light); font-size: 12px; }
+
+  .type-sample {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.9);
+  }
+
+  .type-sample:last-child { border-bottom: none; }
+
+  .button-item,
+  .spacing-item,
+  .radius-item { text-align: center; }
+  .button-label { margin-top: 8px; }
+
+  .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .card {
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+  }
+
+  .card h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+    color: var(--neutral-dark);
+  }
+
+  .card p {
+    color: var(--neutral-medium);
+    margin-bottom: 14px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--neutral-medium);
+  }
+
+  .input,
+  .textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--neutral-dark);
+    background: var(--neutral-card);
+    border: 1px solid rgba(30, 41, 59, 0.8);
+    border-radius: 8px;
+    padding: 14px 16px;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .input.is-focus,
+  .input:focus,
+  .textarea:focus {
+    box-shadow: 0 0 0 4px rgba(77, 169, 255, 0.15);
+    border-color: var(--primary-blue);
+  }
+
+  .input.is-error {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15);
+    border-color: var(--danger);
+  }
+
+  .textarea { min-height: 120px; resize: vertical; }
+
+  .spacing-block {
+    width: 34px;
+    margin: 0 auto 8px;
+    background: linear-gradient(180deg, var(--primary-blue) 0%, var(--accent-green) 100%);
+    border-radius: 8px 8px 2px 2px;
+  }
+
+  .radius-box {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 8px;
+    background: linear-gradient(145deg, var(--primary-blue) 0%, var(--accent-teal) 100%);
+    box-shadow: 0 8px 24px rgba(77, 169, 255, 0.18);
+  }
+
+  .elevation-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .elevation-card {
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .elevation-label {
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--neutral-dark);
+  }
+
+  .footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+    border-top: 1px solid rgba(30, 41, 59, 0.9);
+    color: var(--neutral-light);
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 54px; }
+    .hero h1 { font-size: 48px; }
+    .section-title { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">awesome-design-md</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#type">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Start your affiliate program</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Turn your biggest fans into your best marketers</h1>
+    <p>Rewardful combines clean SaaS design with affiliate marketing expertise: a trustworthy blue core, fresh green accents, and professional interfaces built for scalable referral programs.</p>
+    <div class="hero-actions" style="margin-bottom: 18px;">
+      <a class="btn-primary" href="#">Start your affiliate program</a>
+      <a class="btn-secondary" href="#">View pricing</a>
+    </div>
+    <div class="hero-pills">
+      <span class="pill">Stripe Premier Partner</span>
+      <span class="pill">14-Day Free Trial</span>
+      <span class="pill">One-click setup</span>
+    </div>
+  </div>
+
+  <div class="hero-panel">
+    <div class="hero-panel-top">
+      <span class="hero-badge">SaaS Affiliate Platform</span>
+      <span class="hero-side-note">Trusted by 1000+ companies</span>
+    </div>
+    <div class="hero-graphic">
+      <div class="mini-card">
+        <strong>#4da9ff</strong>
+        <span>Primary brand blue</span>
+      </div>
+      <div class="mini-card">
+        <strong>Rubik</strong>
+        <span>Modern rounded typography</span>
+      </div>
+      <div class="mini-card">
+        <strong>#2dd4a0</strong>
+        <span>Success and growth accent</span>
+      </div>
+      <div class="mini-card">
+        <strong>1000+</strong>
+        <span>SaaS companies trust</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+  <p class="section-intro">Rewardful's dark palette features enhanced blue tones for better visibility, fresh green accents for growth, and carefully balanced neutrals for comfortable extended viewing.</p>
+
+  <div class="color-grid">
+    <div class="swatch"><div class="swatch-block" style="background:#4da9ff;"></div><div class="swatch-info"><div class="swatch-name">Rewardful Blue</div><div class="swatch-hex">#4da9ff</div><div class="swatch-role">Primary CTA and brand identity</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#6bb6ff;"></div><div class="swatch-info"><div class="swatch-name">Light Blue</div><div class="swatch-hex">#6bb6ff</div><div class="swatch-role">Secondary highlights</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#2dd4a0;"></div><div class="swatch-info"><div class="swatch-name">Growth Green</div><div class="swatch-hex">#2dd4a0</div><div class="swatch-role">Success states and growth metrics</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#5eead4;"></div><div class="swatch-info"><div class="swatch-name">Teal Accent</div><div class="swatch-hex">#5eead4</div><div class="swatch-role">Fresh highlights and features</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#fb7c3c;"></div><div class="swatch-info"><div class="swatch-name">Coral Orange</div><div class="swatch-hex">#fb7c3c</div><div class="swatch-role">Urgent actions and warnings</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#8b5cf6;"></div><div class="swatch-info"><div class="swatch-name">Premium Purple</div><div class="swatch-hex">#8b5cf6</div><div class="swatch-role">Enterprise features and upgrades</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#0f172a;"></div><div class="swatch-info"><div class="swatch-name">Dark Background</div><div class="swatch-hex">#0f172a</div><div class="swatch-role">Page background and surfaces</div></div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#1e293b;"></div><div class="swatch-info"><div class="swatch-name">Surface Dark</div><div class="swatch-hex">#1e293b</div><div class="swatch-role">Cards and interactive elements</div></div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="type">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Type Hierarchy</h2>
+
+  <div class="type-sample">
+    <div style="font-family:var(--font-primary); font-size:64px; line-height:1.1; letter-spacing:-0.03em; color:var(--neutral-dark);">Turn your biggest<br>fans into marketers</div>
+    <div class="type-meta">Hero Display / 64px / Rubik bold brand statement</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-family:var(--font-primary); font-size:48px; line-height:1.1; letter-spacing:-0.03em; color:var(--neutral-dark);">Start your affiliate program in minutes</div>
+    <div class="type-meta">Section Heading / 48px / confident product messaging</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-family:var(--font-primary); font-size:24px; line-height:1.2; font-weight:600; color:var(--neutral-dark);">One-click Stripe integration</div>
+    <div class="type-meta">Card Title / 24px / feature highlights</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:20px; line-height:1.6; color:var(--neutral-medium);">Connect your account and launch your program in minutes.</div>
+    <div class="type-meta">Body Large / 20px / hero support text</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-family:var(--font-secondary); font-size:16px; line-height:1.6; color:var(--neutral-medium);">Rewardful is all-in-one SaaS affiliate and customer referral tracking software designed for modern businesses.</div>
+    <div class="type-meta">Body / 16px / Roboto for readable interface text</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Action Styles</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary" href="#">Start your program</a><div class="button-label">Primary CTA</div></div>
+    <div class="button-item"><a class="btn-secondary" href="#">View pricing</a><div class="button-label">Secondary CTA</div></div>
+    <div class="button-item"><span class="pill" style="background:rgba(45, 212, 160, 0.15); color:#2dd4a0; border-color:#2dd4a0;">Recommended</span><div class="button-label">Success Badge</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="cards">
+  <div class="section-label">04 / Cards</div>
+  <h2 class="section-title">Product Cards</h2>
+  <p class="section-intro">Rewardful's cards showcase different aspects of the affiliate platform with dark-optimized layouts, enhanced contrast, and clear information hierarchy for SaaS decision-makers.</p>
+
+  <div class="card-grid">
+    <article class="card">
+      <div class="card-tag">Integration</div>
+      <h3>One-click setup</h3>
+      <p>Connect your Stripe or Paddle account and launch your affiliate program in minutes with our seamless integration.</p>
+      <div class="card-meta">Dark card / 16px radius / enhanced shadow</div>
+    </article>
+    <article class="card">
+      <div class="card-tag">Analytics</div>
+      <h3>Track everything</h3>
+      <p>Monitor clicks, conversions, and commissions with our comprehensive dashboard and real-time reporting.</p>
+      <div class="card-meta">Professional SaaS interface design</div>
+    </article>
+    <article class="card">
+      <div class="card-tag">Payouts</div>
+      <h3>Automated payments</h3>
+      <p>Mass payouts via PayPal and Wise make managing your affiliate program simple and efficient.</p>
+      <div class="card-meta">Trust and reliability signals</div>
+    </article>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Controls</h2>
+  <div class="form-grid">
+    <div class="field">
+      <label for="email">Email address</label>
+      <input id="email" class="input" type="email" placeholder="name@company.com">
+      <div class="field-note">Default state / dark surface field</div>
+    </div>
+    <div class="field">
+      <label for="company">Company name</label>
+      <input id="company" class="input is-focus" type="text" value="Acme Inc">
+      <div class="field-note">Focused state / blue glow</div>
+    </div>
+    <div class="field">
+      <label for="plan">Plan type</label>
+      <input id="plan" class="input is-error" type="text" value="Invalid plan">
+      <div class="field-note">Error state / coral red glow</div>
+    </div>
+    <div class="field" style="grid-column:1 / -1;">
+      <label for="message">Program description</label>
+      <textarea id="message" class="textarea" placeholder="Describe your affiliate program goals..."></textarea>
+      <div class="field-note">Dark rounded fields for professional SaaS interface</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <div class="section-label">06 / Layout Tokens</div>
+  <h2 class="section-title">Spacing and Radius</h2>
+  <div class="spacing-row" style="margin-bottom:28px;">
+    <div class="spacing-item"><div class="spacing-block" style="height:8px;"></div><div class="spacing-value">8px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:12px;"></div><div class="spacing-value">12px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:16px;"></div><div class="spacing-value">16px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:24px;"></div><div class="spacing-value">24px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:32px;"></div><div class="spacing-value">32px</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="height:48px;"></div><div class="spacing-value">48px</div></div>
+  </div>
+
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:4px;"></div><div class="radius-label">4px</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:8px;"></div><div class="radius-label">8px</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:12px;"></div><div class="radius-label">12px</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:16px;"></div><div class="radius-label">16px</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <div class="section-label">07 / Elevation</div>
+  <h2 class="section-title">Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="box-shadow:none;"><div class="elevation-label">Flat</div><div class="elevation-desc">Background bands and large sections</div></div>
+    <div class="elevation-card" style="box-shadow:var(--shadow-soft);"><div class="elevation-label">Surface</div><div class="elevation-desc">Default cards and modular content</div></div>
+    <div class="elevation-card" style="box-shadow:var(--shadow-medium);"><div class="elevation-label">Lifted</div><div class="elevation-desc">Featured cards and premium emphasis</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Design system preview inspired by Rewardful (Dark Mode). Built as a token catalog for `DESIGN.md`.
+</footer>
+
+</body>
+</html>

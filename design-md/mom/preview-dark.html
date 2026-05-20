@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Master of Malt (Dark)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mom-navy: #0B0E1D;
+    --brand-teal: #1a5c74;
+    --brand-teal-muted: #10283c;
+    --primary-hover-bg: #24506f;
+    --link-teal: #67c5e5;
+    --gold-spirit: #c49a62;
+    --buy-gold: #f8c239;
+    --buy-gold-hover: #f1cb68;
+    --buy-gold-active: #ea9400;
+    --bg-deep: #060811;
+    --bg-panel: #0f1419;
+    --bg-card: #141b24;
+    --divider: rgba(255,255,255,0.08);
+    --outline-border: rgba(255,255,255,0.45);
+    --ink: #f2f1f1;
+    --muted: #94a3b8;
+    --mom-green: #74e076;
+    --ws-red: #ff6b5c;
+    --white: #ffffff;
+    --shadow-tile: 0 1px 7px 0 rgba(0,0,0,0.5);
+    --font-body: 'Roboto', Helvetica, Arial, sans-serif;
+    --font-heading: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg-deep);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 32px;
+    background: rgba(6,8,17,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--divider);
+  }
+  .nav-brand { font-family: var(--font-heading); font-size: 18px; font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--link-teal); }
+  .nav-cta {
+    display: inline-block; background: var(--brand-teal); color: var(--white);
+    padding: 8px 18px; border-radius: 2px; font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: background 0.15s;
+  }
+  .nav-cta:hover { background: var(--primary-hover-bg); }
+
+  .hero {
+    padding: 72px 32px 64px;
+    text-align: center;
+    background: linear-gradient(180deg, var(--mom-navy) 0%, var(--bg-panel) 100%);
+    color: var(--white);
+  }
+  .hero h1 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero p { font-size: 1rem; line-height: 1.6; color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
+  .hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-buy {
+    display: inline-block; background: var(--buy-gold); color: #0a0a0a;
+    padding: 10px 22px; border-radius: 2px; border: none;
+    font-family: var(--font-body); font-size: 15px; font-weight: 600;
+    text-decoration: none; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-buy:hover { background: var(--buy-gold-hover); }
+  .btn-outline-light {
+    display: inline-block; background: transparent; color: var(--white);
+    padding: 10px 20px; border-radius: 2px;
+    border: 2px solid var(--outline-border);
+    font-family: var(--font-body); font-size: 14px; font-weight: 500;
+    text-decoration: none; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  }
+  .btn-outline-light:hover { border-color: var(--white); background: rgba(255,255,255,0.06); }
+
+  .section { padding: 64px 32px; max-width: 1080px; margin: 0 auto; }
+  .section-label { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.08em; }
+  .section-title { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 600; line-height: 1.2; margin-bottom: 28px; color: var(--ink); }
+  .section-divider { border: none; border-top: 1px solid var(--divider); margin: 0; }
+
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .color-swatch { border-radius: 4px; overflow: hidden; border: 1px solid var(--divider); background: var(--bg-card); }
+  .color-swatch-block { height: 72px; width: 100%; }
+  .color-swatch-info { padding: 10px 12px; }
+  .color-swatch-name { font-size: 13px; font-weight: 500; margin-bottom: 2px; color: var(--ink); }
+  .color-swatch-hex { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+  .color-swatch-role { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .color-group-label { font-size: 14px; font-weight: 600; font-family: var(--font-heading); color: var(--link-teal); margin: 24px 0 10px; }
+
+  .type-sample { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--divider); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+  .button-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .btn-primary-teal {
+    display: inline-block; background: var(--brand-teal); color: var(--white);
+    padding: 10px 20px; border-radius: 2px; border: 1px solid var(--brand-teal);
+    font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.15s;
+  }
+  .btn-primary-teal:hover { background: var(--primary-hover-bg); }
+  .btn-outline-dark {
+    display: inline-block; background: rgba(255,255,255,0.03); color: var(--ink);
+    padding: 10px 20px; border-radius: 2px; border: 2px solid rgba(255,255,255,0.35);
+    font-size: 16px; font-weight: 400; text-decoration: none; transition: background 0.2s;
+  }
+  .btn-outline-dark:hover { background: rgba(255,255,255,0.08); }
+  .badge-instock {
+    display: inline-block; background: rgba(116,224,118,0.15); color: var(--mom-green);
+    padding: 2px 8px; border-radius: 2px; font-size: 11px; font-weight: 600;
+    border: 1px solid rgba(116,224,118,0.35);
+  }
+  .badge-oos {
+    display: inline-block; background: rgba(255,107,92,0.12); color: var(--ws-red);
+    padding: 2px 8px; border-radius: 2px; font-size: 11px; font-weight: 600;
+    border: 1px solid rgba(255,107,92,0.3);
+  }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--bg-card); border-radius: 2px; overflow: hidden;
+    border: 1px solid var(--divider);
+    transition: box-shadow 0.2s ease;
+  }
+  .card:hover { box-shadow: var(--shadow-tile); }
+  .card-img { height: 180px; background: linear-gradient(135deg, var(--brand-teal-muted), var(--gold-spirit)); }
+  .card-body { padding: 16px; }
+  .card h3 { font-family: var(--font-heading); font-size: 1.125rem; font-weight: 600; margin-bottom: 8px; color: var(--ink); }
+  .card p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+  .form-group { margin-bottom: 20px; max-width: 400px; }
+  .form-label { display: block; font-size: 14px; font-weight: 500; color: var(--link-teal); margin-bottom: 6px; }
+  .form-input {
+    width: 100%; background: var(--bg-panel); color: var(--ink);
+    border: 1px solid var(--divider); padding: 10px 12px; border-radius: 2px;
+    font-family: var(--font-body); font-size: 14px; outline: none;
+    transition: border-color 0.15s;
+  }
+  .form-input:focus { border-color: var(--link-teal); box-shadow: 0 0 0 1px var(--link-teal); }
+  .form-input--error { border-color: var(--ws-red); }
+  .form-state-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .spacing-row { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--brand-teal); border-radius: 2px; margin-bottom: 6px; height: 28px; }
+  .spacing-value { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--muted); }
+
+  .radius-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box { width: 56px; height: 56px; background: var(--gold-spirit); margin-bottom: 6px; }
+  .radius-label { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .elevation-card { background: var(--bg-card); border-radius: 2px; padding: 20px; text-align: center; border: 1px solid var(--divider); }
+  .elevation-label { font-size: 14px; font-weight: 600; font-family: var(--font-heading); margin-bottom: 4px; color: var(--ink); }
+  .elevation-desc { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+  .footer { padding: 32px; text-align: center; border-top: 1px solid var(--divider); font-size: 13px; color: var(--muted); background: var(--bg-panel); }
+  .footer a { color: var(--link-teal); text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 1.75rem; }
+    .nav-links { display: none; }
+    .section { padding: 48px 20px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">awesome-design-md</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#typography">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+    <li><a href="#spacing">Spacing</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Shop</a>
+</nav>
+
+<section class="hero">
+  <h1>Design System<br>Master of Malt (Dark)</h1>
+  <p>Dark-mode mapping: deep cellar background, lifted panels, gold CTAs stay warm, teal shifts lighter for contrast on navy.</p>
+  <div class="hero-buttons">
+    <a class="btn-buy" href="#">Buy gold CTA</a>
+    <a class="btn-outline-light" href="#">Editorial outline</a>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Dark palette roles</h2>
+
+  <div class="color-group-label">Surfaces</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#060811"></div><div class="color-swatch-info"><div class="color-swatch-name">Deep BG</div><div class="color-swatch-hex">#060811</div><div class="color-swatch-role">Page canvas</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0f1419"></div><div class="color-swatch-info"><div class="color-swatch-name">Panel</div><div class="color-swatch-hex">#0f1419</div><div class="color-swatch-role">Nav, inputs</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#141b24"></div><div class="color-swatch-info"><div class="color-swatch-name">Card</div><div class="color-swatch-hex">#141b24</div><div class="color-swatch-role">Tiles</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0B0E1D"></div><div class="color-swatch-info"><div class="color-swatch-name">Marketing Navy</div><div class="color-swatch-hex">#0B0E1D</div><div class="color-swatch-role">Same as light hero</div></div></div>
+  </div>
+
+  <div class="color-group-label">Brand &amp; accent</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#1a5c74"></div><div class="color-swatch-info"><div class="color-swatch-name">Teal (UI)</div><div class="color-swatch-hex">#1a5c74</div><div class="color-swatch-role">Primary on dark</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#67c5e5"></div><div class="color-swatch-info"><div class="color-swatch-name">Link / focus</div><div class="color-swatch-hex">#67c5e5</div><div class="color-swatch-role">Readable links</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f8c239"></div><div class="color-swatch-info"><div class="color-swatch-name">Buy Gold</div><div class="color-swatch-hex">#f8c239</div><div class="color-swatch-role">Purchase CTA</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#c49a62"></div><div class="color-swatch-info"><div class="color-swatch-name">Spirit Gold</div><div class="color-swatch-hex">#c49a62</div><div class="color-swatch-role">Warm accent</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Typography scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font-heading); font-size:2.5rem; font-weight:600; line-height:1.15; color:var(--ink);">Display — Roboto Condensed</div><div class="type-meta">Light text on dark — same font roles as light mode</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-body); font-size:1rem; font-weight:400; line-height:1.6; color:var(--muted);">Body at 16px for descriptions; muted slate for secondary lines.</div><div class="type-meta">1rem / 400 / muted</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Button variants</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary-teal" href="#">Brand teal</a><div class="button-label">Primary</div></div>
+    <div class="button-item"><a class="btn-buy" href="#">Buy now</a><div class="button-label">Gold</div></div>
+    <div class="button-item"><a class="btn-outline-dark" href="#">More on our blog</a><div class="button-label">Light outline</div></div>
+    <div class="button-item"><span class="badge-instock">In stock</span><div class="button-label">Status</div></div>
+    <div class="button-item"><span class="badge-oos">Out of stock</span><div class="button-label">Urgency</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="cards">
+  <div class="section-label">04 / Cards</div>
+  <h2 class="section-title">Image-forward tiles</h2>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-img"></div>
+      <div class="card-body">
+        <h3>Single malt feature</h3>
+        <p>Neutral lift shadow on hover; border stays low-contrast until interaction.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img" style="filter:hue-rotate(-15deg)"></div>
+      <div class="card-body">
+        <h3>Distillery story</h3>
+        <p>Panels one step above page bg to preserve depth without glow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form elements</h2>
+  <div class="form-group"><label class="form-label">Delivery postcode</label><input class="form-input" type="text" placeholder="e.g. AB12 3CD"><div class="form-state-label">Panel field</div></div>
+  <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" value="you@example.com"><div class="form-state-label">Focus ring — sky teal</div></div>
+  <div class="form-group"><label class="form-label">Promo code</label><input class="form-input form-input--error" type="text" value="EXPIRED"><div class="form-state-label">Error state</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label">06 / Spacing</div>
+  <h2 class="section-title">Spacing scale</h2>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">8</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:12px"></div><div class="spacing-value">12</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:16px"></div><div class="spacing-value">16</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">24</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:32px"></div><div class="spacing-value">32</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:48px"></div><div class="spacing-value">48</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label">07 / Radius</div>
+  <h2 class="section-title">Border radius</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:2px"></div><div class="radius-label">2px</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:4px"></div><div class="radius-label">4px</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:6px"></div><div class="radius-label">6px</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label">08 / Elevation</div>
+  <h2 class="section-title">Shadows</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card"><div class="elevation-label">Flat</div><div class="elevation-desc">Border-only</div></div>
+    <div class="elevation-card" style="box-shadow:var(--shadow-tile)"><div class="elevation-label">Tile hover</div><div class="elevation-desc">Stronger on dark UI</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Dark preview for <a href="https://www.masterofmalt.com/">masterofmalt.com</a> — awesome-design-md
+</footer>
+
+</body>
+</html>
